@@ -53,10 +53,19 @@ public interface PurchaseOrderRepository extends JpaRepository<PurchaseOrder, UU
                 p.add(cb.equal(root.get("status"), c.status()));
             }
             if (SearchSpecs.hasText(c.search())) {
+                // The one search box matches the order number, the supplier, OR any product on the order (name or SKU).
+                String term = c.search().trim();
                 Join<Object, Object> supplier = root.join("supplier", JoinType.LEFT);
+                Subquery<UUID> byProduct = query.subquery(UUID.class);
+                Root<PurchaseOrderItem> line = byProduct.from(PurchaseOrderItem.class);
+                Join<Object, Object> lineProduct = line.join("product", JoinType.INNER);
+                byProduct.select(line.get("purchaseOrder").<UUID>get("id")).where(cb.or(
+                        SearchSpecs.containsIgnoreCase(lineProduct.<String>get("name"), term, cb),
+                        SearchSpecs.containsIgnoreCase(lineProduct.<String>get("sku"), term, cb)));
                 p.add(cb.or(
-                        SearchSpecs.containsIgnoreCase(root.<String>get("orderNumber"), c.search().trim(), cb),
-                        SearchSpecs.containsIgnoreCase(supplier.<String>get("name"), c.search().trim(), cb)));
+                        SearchSpecs.containsIgnoreCase(root.<String>get("orderNumber"), term, cb),
+                        SearchSpecs.containsIgnoreCase(supplier.<String>get("name"), term, cb),
+                        root.<UUID>get("id").in(byProduct)));
             }
             if (c.productId() != null) {
                 Subquery<UUID> withProduct = query.subquery(UUID.class);

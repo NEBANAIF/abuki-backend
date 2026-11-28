@@ -41,4 +41,8 @@ public class Product extends BaseEntity {
 
     @Column(nullable = false)
     private boolean active = true;
+
+    /** A hidden stand-in for something bought next door and sold on the spot (see PosCheckoutService, Buy & sell). */
+    @Column(name = "outside_item", nullable = false)
+    private boolean outsideItem = false;
 }

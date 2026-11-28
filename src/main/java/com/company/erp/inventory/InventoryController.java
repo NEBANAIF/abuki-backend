@@ -44,8 +44,11 @@ public class InventoryController {
     @PreAuthorize("hasAuthority('INVENTORY_VIEW')")
     public StockOverviewResponse overview(
             @RequestParam(defaultValue = "ALL") BranchAccessService.BranchScope scope,
-            @RequestParam(required = false) UUID branchId) {
-        return stockOverviewService.getOverview(scope, branchId);
+            @RequestParam(required = false) UUID branchId,
+            @RequestParam(required = false) String search,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        return stockOverviewService.getOverview(scope, branchId, search, page, size);
     }
 
     /**

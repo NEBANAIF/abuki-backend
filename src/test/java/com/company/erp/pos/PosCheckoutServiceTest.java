@@ -66,6 +66,8 @@ class PosCheckoutServiceTest {
     @Mock private NotificationService notificationService;
     @Mock private com.company.erp.expense.ExpenseService expenseService;
     @Mock private BankRepository bankRepository;
+    @Mock private OutsideItemService outsideItemService;
+    @Mock private com.company.erp.debt.DebtService debtService;
     @Mock private com.company.erp.finance.FinancialTransactionService financialTransactionService;
 
     private PosCheckoutService service;
@@ -81,7 +83,8 @@ class PosCheckoutServiceTest {
         service = new PosCheckoutService(branchAccessService, branchRepository, productRepository,
                 customerRepository, userRepository, stockMutationService, saleRepository,
                 paymentRepository, productBatchRepository, loanService, financialTransactionService,
-                new BankResolver(bankRepository), notificationService, expenseService);
+                new BankResolver(bankRepository), notificationService, expenseService,
+                outsideItemService, debtService);
 
         branch = new Branch();
         branch.setName("Bole Store");

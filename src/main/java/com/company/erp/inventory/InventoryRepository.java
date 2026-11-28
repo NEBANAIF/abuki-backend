@@ -28,6 +28,9 @@ public interface InventoryRepository extends JpaRepository<Inventory, UUID> {
 
     List<Inventory> findByBranchIdIn(List<UUID> branchIds);
 
+    /** Stock rows for just one page of products (the Stock Overview loads a page at a time). */
+    List<Inventory> findByBranchIdInAndProductIdIn(List<UUID> branchIds, java.util.Collection<UUID> productIds);
+
     List<Inventory> findByProductId(UUID productId);
 
     /**

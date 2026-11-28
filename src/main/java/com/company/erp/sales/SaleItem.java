@@ -41,6 +41,13 @@ public class SaleItem extends BaseEntity {
     @Column(name = "unit_price", nullable = false, precision = 14, scale = 2)
     private BigDecimal unitPrice;
 
+    /** Units of this line that were bought next door just to make the sale, and from whom. */
+    @Column(name = "outside_quantity", nullable = false)
+    private int outsideQuantity = 0;
+
+    @Column(name = "outside_seller", length = 200)
+    private String outsideSeller;
+
     @Column(name = "line_total", nullable = false, precision = 14, scale = 2)
     private BigDecimal lineTotal;
 

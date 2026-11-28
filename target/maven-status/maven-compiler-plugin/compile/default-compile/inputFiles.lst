@@ -1,330 +1,347 @@
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\auth\AuthController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\auth\AuthService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\auth\dto\BootstrapAdminRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\auth\dto\CurrentUserResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\auth\dto\LoginRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\auth\dto\LoginResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\bank\Bank.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\bank\BankController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\bank\BankRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\bank\BankResolver.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\bank\BankService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\bank\dto\BankOptionResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\bank\dto\BankRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\bank\dto\BankResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\bank\dto\BankStatusRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\batch\BatchConsumption.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\batch\BatchController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\batch\BatchCostCorrectionService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\batch\BatchQueryService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\batch\BatchService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\batch\dto\BatchResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\batch\dto\CreateBatchRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\batch\FifoConsumptionService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\batch\ProductBatch.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\batch\ProductBatchRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\branch\Branch.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\branch\BranchController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\branch\BranchRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\branch\BranchService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\branch\BranchType.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\branch\dto\AssignManagerRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\branch\dto\BranchOptionResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\branch\dto\BranchResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\branch\dto\BranchStatsResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\branch\dto\CreateBranchRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\branch\dto\SetActiveRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\branch\dto\UpdateBranchRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\common\audit\BaseEntity.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\common\dto\ApiError.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\common\dto\PageResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\BusinessRuleViolationException.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\DuplicateResourceException.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\ErpException.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\ForbiddenException.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\GlobalExceptionHandler.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\InsufficientStockException.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\InvalidPaymentException.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\InvalidReturnException.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\InvalidTransferException.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\ResourceNotFoundException.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\UnauthorizedException.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\ValidationException.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\common\i18n\MessageTranslator.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\common\query\SearchSpecs.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\config\CorsConfig.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\config\DevSeedDataRunner.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\config\JpaAuditingConfig.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\config\ProductionBootstrapRunner.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\config\SecurityConfig.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\customer\Customer.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\customer\CustomerController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\customer\CustomerRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\customer\CustomerService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\customer\dto\CustomerBalanceResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\customer\dto\CustomerRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\customer\dto\CustomerResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\dashboard\DashboardContentFilter.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\dashboard\DashboardController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\dashboard\DashboardService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\dashboard\dto\DashboardSummaryResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\dashboard\dto\LowStockAlertResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\debt\Debt.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\debt\DebtController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\debt\DebtPayment.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\debt\DebtPaymentRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\debt\DebtRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\debt\DebtService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\debt\DebtStatus.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\debt\DebtType.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\debt\dto\DebtPaymentRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\debt\dto\DebtPaymentResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\debt\dto\DebtRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\debt\dto\DebtResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\debt\dto\DebtSummaryResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\ErpApplication.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\expense\dto\ExpenseRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\expense\dto\ExpenseResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\expense\Expense.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\expense\ExpenseCategory.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\expense\ExpenseController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\expense\ExpenseRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\expense\ExpenseService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\finance\dto\BranchPnLResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\finance\dto\FinancialTransactionResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\finance\FinanceController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\finance\FinanceReportService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\finance\FinancialReferenceType.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\finance\FinancialTransaction.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\finance\FinancialTransactionRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\finance\FinancialTransactionService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\finance\FinancialTransactionType.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\BatchEntryService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\BranchColumn.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\CostCorrectionRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\InventoryResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\ProductCostRow.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\ProductCostsResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\StockAdjustmentRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\StockAttentionRow.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\StockOverviewResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\StockOverviewRow.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\StockStatusReportResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\StockSummaryResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\Inventory.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\InventoryController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\InventoryRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\InventoryService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\ProductCostService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\ProductStockService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\StockAdjustmentService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\StockMutationService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\StockOverviewService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\inventory\StockStatus.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\loan\dto\LoanResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\loan\dto\LoanSummaryResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\loan\dto\RecordLoanPaymentRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\loan\Loan.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\loan\LoanController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\loan\LoanRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\loan\LoanService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\loan\LoanStatus.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\notification\dto\NotificationCountsResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\notification\dto\NotificationResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\notification\Notification.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\notification\NotificationController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\notification\NotificationRead.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\notification\NotificationReadRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\notification\NotificationRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\notification\NotificationService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\notification\NotificationTab.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\notification\NotificationType.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\notification\ReviewStatus.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\payment\dto\PaymentResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\payment\Payment.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\payment\PaymentController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\payment\PaymentMethod.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\payment\PaymentQueryService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\payment\PaymentReferenceType.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\payment\PaymentRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\pos\dto\CheckoutExpenseRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\pos\dto\CheckoutItemRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\pos\dto\CheckoutRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\pos\PosCheckoutService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\pos\PosController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\product\dto\ProductRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\product\dto\ProductResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\product\importer\dto\ProductImportRow.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\product\importer\dto\ProductImportRowResult.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\product\importer\dto\ProductImportSummary.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\product\importer\ProductImportController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\product\importer\ProductImportRowService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\product\importer\ProductImportService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\product\importer\ProductImportTemplateService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\product\Product.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\product\ProductController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\product\ProductRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\product\ProductService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\productbranch\dto\ProductBranchChecklistRow.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\productbranch\dto\SetProductBranchAvailabilityRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\productbranch\ProductBranchAvailability.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\productbranch\ProductBranchAvailabilityController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\productbranch\ProductBranchAvailabilityRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\productbranch\ProductBranchAvailabilityService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\dto\CreatePurchaseOrderItemRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\dto\CreatePurchaseOrderRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\dto\PurchaseOrderItemResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\dto\PurchaseOrderResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\dto\PurchaseReceiptResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\dto\ReceivePurchaseItemRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\dto\ReceivePurchaseRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\dto\ShipmentStageRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\dto\ShipmentStageResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\dto\UpdateShipmentRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseOrder.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseOrderController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseOrderItem.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseOrderItemRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseOrderRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseOrderService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseOrderStatus.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchasePaymentType.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseReceipt.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseReceiptLine.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseReceiptRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseSearchCriteria.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseShipmentStage.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseType.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\RouteValidator.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\ShipmentCalculator.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\ShipmentStatus.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\ShippingMethod.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\purchase\StageStatus.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\report\dto\BranchComparisonRow.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\report\dto\DailyFigureResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\report\dto\GrowthResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\report\dto\ProductPerformanceResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\report\ReportController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\report\ReportService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\CustomerReturn.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\CustomerReturnController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\CustomerReturnItem.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\CustomerReturnItemRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\CustomerReturnRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\CustomerReturnService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\dto\CreateCustomerReturnItemRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\dto\CreateCustomerReturnRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\dto\CustomerReturnItemResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\dto\CustomerReturnResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\dto\CustomerReturnSummaryResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\ReturnStatus.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\dto\CreateSupplierReturnItemRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\dto\CreateSupplierReturnRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\dto\SupplierReturnAllocationResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\dto\SupplierReturnItemResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\dto\SupplierReturnResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\dto\SupplierReturnSummaryResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\SupplierReturn.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\SupplierReturnAllocation.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\SupplierReturnAllocationRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\SupplierReturnController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\SupplierReturnItem.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\SupplierReturnItemRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\SupplierReturnRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\SupplierReturnService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\roles\AccessRole.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\roles\AccessRoleRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\roles\AccessRoleService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\roles\dto\AccessRoleRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\roles\dto\AccessRoleResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\roles\dto\PermissionInfo.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\roles\RolesController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\dto\SaleBatchAllocationResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\dto\SaleItemResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\dto\SaleResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\dto\SaleSummaryResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\dto\VoidSaleRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\importer\dto\SalesImportLine.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\importer\dto\SalesImportRowResult.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\importer\dto\SalesImportSale.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\importer\dto\SalesImportSummary.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\importer\SalesImportController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\importer\SalesImportRowService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\importer\SalesImportService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\importer\SalesImportTemplateService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\PaymentStatus.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\Sale.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\SaleBatchAllocation.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\SaleBatchAllocationRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\SaleItem.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\SaleItemRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\SaleRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\SalesHistoryController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\SalesHistoryQueryService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\SaleStatus.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\sales\SaleVoidService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\security\AppUserDetailsService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\security\BranchAccessService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\security\ContentAccess.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\security\JwtAuthFilter.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\security\JwtTokenProvider.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\security\UserPrincipal.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\settings\dto\PublicSettingsResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\settings\dto\SystemSettingsRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\settings\dto\SystemSettingsResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\settings\LoginSettingsValidator.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\settings\SettingsController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\settings\SystemSettings.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\settings\SystemSettingsRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\settings\SystemSettingsService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\settings\ThemeSettingsValidator.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\stockchange\dto\RejectStockChangeRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\stockchange\dto\StockChangeResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\stockchange\dto\SubmitStockChangeRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\stockchange\StockChangeController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\stockchange\StockChangeRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\stockchange\StockChangeRequestRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\stockchange\StockChangeService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\stockchange\StockChangeStatus.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\stockchange\StockChangeType.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\stockhistory\dto\StockHistoryResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\stockhistory\StockHistory.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\stockhistory\StockHistoryController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\stockhistory\StockHistoryQueryService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\stockhistory\StockHistoryRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\stockhistory\StockHistoryService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\stockhistory\StockMovementType.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\stockhistory\StockReferenceType.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\supplier\dto\SupplierBalanceResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\supplier\dto\SupplierRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\supplier\dto\SupplierResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\supplier\Supplier.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\supplier\SupplierController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\supplier\SupplierRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\supplier\SupplierService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\transfer\dto\CreateTransferItemRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\transfer\dto\CreateTransferRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\transfer\dto\RejectTransferRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\transfer\dto\TransferAllocationResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\transfer\dto\TransferItemResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\transfer\dto\TransferResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\transfer\dto\TransferSummaryResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\transfer\StockTransfer.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\transfer\StockTransferAllocation.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\transfer\StockTransferController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\transfer\StockTransferItem.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\transfer\StockTransferRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\transfer\StockTransferService.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\transfer\TransferStatus.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\user\dto\CreateUserRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\user\dto\ResetPasswordRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\user\dto\SetActiveRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\user\dto\UpdateUserRequest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\user\dto\UserResponse.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\user\Permission.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\user\Role.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\user\RolePermissionRegistry.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\user\User.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\user\UserController.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\user\UserRepository.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\main\java\com\company\erp\user\UserService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\auth\AuthController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\auth\AuthService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\auth\dto\BootstrapAdminRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\auth\dto\CurrentUserResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\auth\dto\LoginRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\auth\dto\LoginResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\bank\Bank.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\bank\BankController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\bank\BankRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\bank\BankResolver.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\bank\BankService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\bank\dto\BankOptionResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\bank\dto\BankRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\bank\dto\BankResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\bank\dto\BankStatusRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\batch\BatchConsumption.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\batch\BatchController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\batch\BatchCostCorrectionService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\batch\BatchQueryService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\batch\BatchService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\batch\dto\BatchResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\batch\dto\CreateBatchRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\batch\FifoConsumptionService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\batch\ProductBatch.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\batch\ProductBatchRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\branch\Branch.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\branch\BranchController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\branch\BranchRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\branch\BranchService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\branch\BranchType.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\branch\dto\AssignManagerRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\branch\dto\BranchOptionResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\branch\dto\BranchResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\branch\dto\BranchStatsResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\branch\dto\CreateBranchRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\branch\dto\SetActiveRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\branch\dto\UpdateBranchRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\common\audit\BaseEntity.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\common\dto\ApiError.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\common\dto\PageResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\BusinessRuleViolationException.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\DuplicateResourceException.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\ErpException.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\ForbiddenException.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\GlobalExceptionHandler.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\InsufficientStockException.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\InvalidPaymentException.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\InvalidReturnException.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\InvalidTransferException.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\ResourceNotFoundException.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\UnauthorizedException.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\common\exception\ValidationException.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\common\i18n\MessageTranslator.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\common\query\SearchSpecs.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\config\CorsConfig.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\config\DevSeedDataRunner.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\config\JpaAuditingConfig.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\config\ProductionBootstrapRunner.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\config\SecurityConfig.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\customer\Customer.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\customer\CustomerController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\customer\CustomerRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\customer\CustomerService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\customer\dto\CustomerBalanceResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\customer\dto\CustomerRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\customer\dto\CustomerResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\dashboard\DashboardContentFilter.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\dashboard\DashboardController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\dashboard\DashboardService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\dashboard\dto\DashboardSummaryResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\dashboard\dto\LowStockAlertResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\debt\Debt.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\debt\DebtController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\debt\DebtPayment.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\debt\DebtPaymentRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\debt\DebtRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\debt\DebtService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\debt\DebtStatus.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\debt\DebtType.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\debt\dto\DebtPaymentRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\debt\dto\DebtPaymentResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\debt\dto\DebtRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\debt\dto\DebtResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\debt\dto\DebtSummaryResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\ErpApplication.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\expense\dto\ExpenseRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\expense\dto\ExpenseResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\expense\Expense.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\expense\ExpenseCategory.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\expense\ExpenseController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\expense\ExpenseRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\expense\ExpenseService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\finance\dto\BranchPnLResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\finance\dto\FinancialTransactionResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\finance\FinanceController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\finance\FinanceReportService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\finance\FinancialReferenceType.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\finance\FinancialTransaction.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\finance\FinancialTransactionRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\finance\FinancialTransactionService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\finance\FinancialTransactionType.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\BatchEntryService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\BranchColumn.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\CostCorrectionRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\InventoryResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\ProductCostRow.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\ProductCostsResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\StockAdjustmentRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\StockAttentionRow.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\StockOverviewResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\StockOverviewRow.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\StockStatusReportResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\dto\StockSummaryResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\Inventory.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\InventoryController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\InventoryRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\InventoryService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\ProductCostService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\ProductStockService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\StockAdjustmentService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\StockMutationService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\StockOverviewService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\inventory\StockStatus.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\loan\dto\LoanResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\loan\dto\LoanSummaryResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\loan\dto\RecordLoanPaymentRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\loan\Loan.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\loan\LoanController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\loan\LoanRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\loan\LoanService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\loan\LoanStatus.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\notification\dto\NotificationCountsResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\notification\dto\NotificationResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\notification\Notification.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\notification\NotificationController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\notification\NotificationRead.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\notification\NotificationReadRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\notification\NotificationRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\notification\NotificationService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\notification\NotificationTab.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\notification\NotificationType.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\notification\ReviewStatus.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\payment\dto\PaymentResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\payment\Payment.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\payment\PaymentController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\payment\PaymentMethod.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\payment\PaymentQueryService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\payment\PaymentReferenceType.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\payment\PaymentRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\pos\dto\CheckoutExpenseRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\pos\dto\CheckoutItemRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\pos\dto\CheckoutRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\pos\dto\OutsideBuyRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\pos\OutsideItemService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\pos\PosCheckoutService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\pos\PosController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\product\dto\ProductRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\product\dto\ProductResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\product\importer\dto\ProductImportRow.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\product\importer\dto\ProductImportRowResult.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\product\importer\dto\ProductImportSummary.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\product\importer\ProductImportController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\product\importer\ProductImportRowService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\product\importer\ProductImportService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\product\importer\ProductImportTemplateService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\product\Product.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\product\ProductController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\product\ProductRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\product\ProductService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\productbranch\dto\ProductBranchChecklistRow.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\productbranch\dto\SetProductBranchAvailabilityRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\productbranch\ProductBranchAvailability.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\productbranch\ProductBranchAvailabilityController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\productbranch\ProductBranchAvailabilityRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\productbranch\ProductBranchAvailabilityService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\dto\CreatePurchaseOrderItemRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\dto\CreatePurchaseOrderRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\dto\PurchaseOrderItemResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\dto\PurchaseOrderResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\dto\PurchaseReceiptResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\dto\ReceivePurchaseItemRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\dto\ReceivePurchaseRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\dto\ShipmentStageRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\dto\ShipmentStageResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\dto\UpdateShipmentRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseOrder.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseOrderController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseOrderItem.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseOrderItemRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseOrderRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseOrderService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseOrderStatus.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchasePaymentType.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseReceipt.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseReceiptLine.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseReceiptRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseSearchCriteria.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseShipmentStage.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\PurchaseType.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\RouteValidator.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\ShipmentCalculator.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\ShipmentStatus.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\ShippingMethod.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\purchase\StageStatus.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\report\dto\BranchComparisonRow.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\report\dto\DailyFigureResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\report\dto\GrowthResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\report\dto\ProductPerformanceResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\report\ReportController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\report\ReportService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\CustomerReturn.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\CustomerReturnController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\CustomerReturnItem.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\CustomerReturnItemRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\CustomerReturnRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\CustomerReturnService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\dto\CreateCustomerReturnItemRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\dto\CreateCustomerReturnRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\dto\CustomerReturnItemResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\dto\CustomerReturnResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\customer\dto\CustomerReturnSummaryResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\ReturnStatus.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\dto\CreateSupplierReturnItemRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\dto\CreateSupplierReturnRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\dto\SupplierReturnAllocationResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\dto\SupplierReturnItemResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\dto\SupplierReturnResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\dto\SupplierReturnSummaryResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\SupplierReturn.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\SupplierReturnAllocation.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\SupplierReturnAllocationRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\SupplierReturnController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\SupplierReturnItem.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\SupplierReturnItemRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\SupplierReturnRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\returns\supplier\SupplierReturnService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\roles\AccessRole.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\roles\AccessRoleRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\roles\AccessRoleService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\roles\dto\AccessRoleRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\roles\dto\AccessRoleResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\roles\dto\PermissionInfo.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\roles\RolesController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\dto\SaleBatchAllocationResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\dto\SaleItemResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\dto\SaleResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\dto\SaleSummaryResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\dto\VoidSaleRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\importer\dto\SalesImportLine.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\importer\dto\SalesImportRowResult.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\importer\dto\SalesImportSale.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\importer\dto\SalesImportSummary.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\importer\SalesImportController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\importer\SalesImportRowService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\importer\SalesImportService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\importer\SalesImportTemplateService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\PaymentStatus.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\Sale.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\SaleBatchAllocation.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\SaleBatchAllocationRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\SaleItem.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\SaleItemRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\SaleRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\SalesHistoryController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\SalesHistoryQueryService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\SaleStatus.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\sales\SaleVoidService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\security\AppUserDetailsService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\security\BranchAccessService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\security\ContentAccess.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\security\JwtAuthFilter.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\security\JwtTokenProvider.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\security\UserPrincipal.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\settings\dto\PublicSettingsResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\settings\dto\SystemSettingsRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\settings\dto\SystemSettingsResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\settings\LoginSettingsValidator.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\settings\SettingsController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\settings\SystemSettings.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\settings\SystemSettingsRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\settings\SystemSettingsService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\settings\ThemeSettingsValidator.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\stockchange\dto\RejectStockChangeRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\stockchange\dto\StockChangeResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\stockchange\dto\SubmitStockChangeRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\stockchange\StockChangeController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\stockchange\StockChangeRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\stockchange\StockChangeRequestRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\stockchange\StockChangeService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\stockchange\StockChangeStatus.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\stockchange\StockChangeType.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\stockhistory\dto\StockHistoryResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\stockhistory\StockHistory.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\stockhistory\StockHistoryController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\stockhistory\StockHistoryQueryService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\stockhistory\StockHistoryRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\stockhistory\StockHistoryService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\stockhistory\StockMovementType.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\stockhistory\StockReferenceType.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\supplier\dto\SupplierBalanceResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\supplier\dto\SupplierRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\supplier\dto\SupplierResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\supplier\Supplier.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\supplier\SupplierController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\supplier\SupplierRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\supplier\SupplierService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\transfer\dto\CreateTransferItemRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\transfer\dto\CreateTransferRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\transfer\dto\RejectTransferRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\transfer\dto\TransferAllocationResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\transfer\dto\TransferItemResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\transfer\dto\TransferResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\transfer\dto\TransferSummaryResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\transfer\StockTransfer.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\transfer\StockTransferAllocation.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\transfer\StockTransferController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\transfer\StockTransferItem.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\transfer\StockTransferRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\transfer\StockTransferService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\transfer\TransferStatus.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\user\dto\CreateUserRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\user\dto\ResetPasswordRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\user\dto\SetActiveRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\user\dto\UpdateUserRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\user\dto\UserResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\user\Permission.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\user\Role.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\user\RolePermissionRegistry.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\user\User.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\user\UserController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\user\UserRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\user\UserService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\warehouse\dto\SettleIssueRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\warehouse\dto\SettleIssueResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\warehouse\dto\SettlementLineRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\warehouse\dto\WarehouseEntryResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\warehouse\dto\WarehouseMovementRequest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\warehouse\dto\WarehouseProductResponse.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\warehouse\WarehouseController.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\warehouse\WarehouseEntry.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\warehouse\WarehouseEntryRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\warehouse\WarehouseEntryType.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\warehouse\WarehouseIssueAllocation.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\warehouse\WarehouseIssueSettlement.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\warehouse\WarehouseIssueSettlementRepository.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\warehouse\WarehouseService.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\main\java\com\company\erp\warehouse\WarehouseSettlementService.java

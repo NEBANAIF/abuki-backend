@@ -24,6 +24,7 @@ import com.company.erp.payment.PaymentReferenceType;
 import com.company.erp.pos.dto.CheckoutExpenseRequest;
 import com.company.erp.pos.dto.CheckoutItemRequest;
 import com.company.erp.pos.dto.CheckoutRequest;
+import com.company.erp.pos.dto.OutsideBuyRequest;
 import com.company.erp.product.Product;
 import com.company.erp.product.ProductRepository;
 import com.company.erp.sales.PaymentStatus;
@@ -47,6 +48,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.List;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.concurrent.ThreadLocalRandom;
@@ -98,6 +100,8 @@ public class PosCheckoutService {
     private final BankResolver bankResolver;
     private final NotificationService notificationService;
     private final ExpenseService expenseService;
+    private final OutsideItemService outsideItemService;
+    private final com.company.erp.debt.DebtService debtService;
 
     @PersistenceContext
     private EntityManager entityManager;
@@ -107,14 +111,28 @@ public class PosCheckoutService {
      * An imported sale carries its own invoice number and its real (past) date, and is not announced
      * one notification per row.
      */
-    public record SaleContext(String saleNumber, LocalDate date, boolean announce) {
+    public record SaleContext(String saleNumber, LocalDate date, boolean announce, StockSource stockSource) {
         public static SaleContext live() {
-            return new SaleContext(null, LocalDate.now(), true);
+            return new SaleContext(null, LocalDate.now(), true, null);
         }
 
         public static SaleContext imported(String saleNumber, LocalDate date) {
-            return new SaleContext(saleNumber, date, false);
+            return new SaleContext(saleNumber, date, false, null);
         }
+
+        /** A sale made from stock that already left the warehouse (see warehouse.WarehouseSettlementService). */
+        public static SaleContext fromIssuedStock(LocalDate date, StockSource source) {
+            return new SaleContext(null, date, true, source);
+        }
+    }
+
+    /**
+     * Where a sale line's stock comes from when it must NOT be taken out of the shelves again: the units were already
+     * taken out when the warehouse gave them out, so the sale just claims them (and their real batch costs).
+     */
+    @FunctionalInterface
+    public interface StockSource {
+        List<com.company.erp.batch.BatchConsumption> take(Product product, int quantity);
     }
 
     @Transactional
@@ -167,10 +185,11 @@ public class PosCheckoutService {
 
         BigDecimal subtotal = BigDecimal.ZERO;
         BigDecimal totalCogs = BigDecimal.ZERO;
+        // What is still owed to the shops the cashier bought from just now (seller name -> amount).
+        java.util.Map<String, BigDecimal> owedToSellers = new java.util.LinkedHashMap<>();
 
         for (CheckoutItemRequest itemRequest : request.items()) {
-            Product product = productRepository.findById(itemRequest.productId())
-                    .orElseThrow(() -> ResourceNotFoundException.of("Product", itemRequest.productId()));
+            Product product = resolveProduct(itemRequest);
 
             // Products have no stored price - the cashier sets it on every line.
             BigDecimal unitPrice = itemRequest.unitPrice();
@@ -181,8 +200,29 @@ public class PosCheckoutService {
             BigDecimal lineTotal = unitPrice.multiply(BigDecimal.valueOf(itemRequest.quantity()));
             subtotal = subtotal.add(lineTotal);
 
+            // BUY & SELL: part (or all) of this line was bought next door just now. Receive it into stock at what it cost,
+            // then sell it below like any other stock - so cost of goods, profit, reports and stock history stay right.
+            int boughtOutside = 0;
+            String sellerName = null;
+            if (itemRequest.outside() != null) {
+                OutsideBuyRequest outside = itemRequest.outside();
+                boughtOutside = outsideQuantity(itemRequest);
+                sellerName = outside.sellerName() == null || outside.sellerName().isBlank() ? null : outside.sellerName().trim();
+                stockMutationService.receiveStock(product, branch, boughtOutside, outside.unitCost(), context.date(),
+                        StockMovementType.BATCH_ADDED,
+                        "Bought outside" + (sellerName != null ? " from " + sellerName : "") + " for sale " + sale.getSaleNumber(),
+                        cashier, StockReferenceType.SALE, sale.getId());
+                BigDecimal cost = outside.unitCost().multiply(BigDecimal.valueOf(boughtOutside));
+                BigDecimal owedHere = outside.amountPaid() != null ? cost.subtract(outside.amountPaid()) : BigDecimal.ZERO;
+                if (owedHere.signum() > 0) {
+                    owedToSellers.merge(sellerName != null ? sellerName : "", owedHere, BigDecimal::add);
+                }
+            }
+
             // Optional: the cashier can pick the specific batch being sold. Otherwise FIFO.
-            var consumptions = itemRequest.batchId() != null
+            var consumptions = context.stockSource() != null
+                    ? context.stockSource().take(product, itemRequest.quantity())
+                    : itemRequest.batchId() != null
                     ? stockMutationService.issueFromBatch(
                             product, branch, itemRequest.batchId(), itemRequest.quantity(), StockMovementType.SALE,
                             "POS sale " + sale.getSaleNumber(), cashier, StockReferenceType.SALE, sale.getId())
@@ -195,6 +235,8 @@ public class PosCheckoutService {
             saleItem.setQuantity(itemRequest.quantity());
             saleItem.setUnitPrice(unitPrice);
             saleItem.setLineTotal(lineTotal);
+            saleItem.setOutsideQuantity(boughtOutside);
+            saleItem.setOutsideSeller(sellerName);
             sale.addItem(saleItem);
 
             for (var consumption : consumptions) {
@@ -206,6 +248,15 @@ public class PosCheckoutService {
                 totalCogs = totalCogs.add(
                         consumption.unitCost().multiply(BigDecimal.valueOf(consumption.quantityConsumed())));
             }
+        }
+
+        // Money still owed for goods bought next door becomes a supplier credit under My Credits & Loans.
+        for (var owed : owedToSellers.entrySet()) {
+            debtService.create(new com.company.erp.debt.dto.DebtRequest(
+                    owed.getKey().isEmpty() ? "Neighbouring shop" : owed.getKey(),
+                    com.company.erp.debt.DebtType.SUPPLIER_CREDIT,
+                    "Bought outside for sale " + sale.getSaleNumber(),
+                    owed.getValue(), BigDecimal.ZERO, context.date(), null, null));
         }
 
         BigDecimal discount = request.discountAmount() != null ? request.discountAmount() : BigDecimal.ZERO;
@@ -301,6 +352,35 @@ public class PosCheckoutService {
         entityManager.createNativeQuery(
                         "update stock_history set occurred_at = :t where reference_type = 'SALE' and reference_id = :id")
                 .setParameter("t", at).setParameter("id", sale.getId()).executeUpdate();
+    }
+
+    /** The registered product of a line, or - for an item bought next door that is not registered - its hidden stand-in. */
+    private Product resolveProduct(CheckoutItemRequest item) {
+        if (item.productId() != null) {
+            return productRepository.findById(item.productId())
+                    .orElseThrow(() -> ResourceNotFoundException.of("Product", item.productId()));
+        }
+        if (item.outside() == null) {
+            throw new BusinessRuleViolationException("Choose a product");
+        }
+        return outsideItemService.findOrCreate(item.outside().name());
+    }
+
+    /** Validates an outside purchase and returns how many units were bought outside (never more than the line sells). */
+    private int outsideQuantity(CheckoutItemRequest item) {
+        OutsideBuyRequest outside = item.outside();
+        if (outside.unitCost() == null) {
+            throw new BusinessRuleViolationException("Enter what you paid for each unit");
+        }
+        int bought = item.productId() == null || outside.quantity() == null ? item.quantity() : outside.quantity();
+        if (bought < 1 || bought > item.quantity()) {
+            throw new BusinessRuleViolationException("The quantity bought outside must be between 1 and the quantity sold");
+        }
+        BigDecimal cost = outside.unitCost().multiply(BigDecimal.valueOf(bought));
+        if (outside.amountPaid() != null && outside.amountPaid().compareTo(cost) > 0) {
+            throw new BusinessRuleViolationException("The amount paid to the seller cannot be more than the cost");
+        }
+        return bought;
     }
 
     private PaymentStatus derivePaymentStatus(BigDecimal amountPaid, BigDecimal total) {

@@ -1,37 +1,39 @@
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\auth\AuthServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\bank\BankResolverTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\bank\BankServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\batch\FifoConsumptionServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\dashboard\DashboardContentFilterTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\dashboard\DashboardServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\expense\ExpenseServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\finance\FinanceReportServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\inventory\BatchEntryServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\inventory\InventoryServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\inventory\ProductCostServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\inventory\ProductCostsResponseTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\inventory\ProductStockServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\inventory\StockMutationServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\inventory\StockStatusTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\loan\LoanServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\notification\NotificationServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\payment\PaymentQueryServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\pos\PosCheckoutServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\product\importer\ProductImportRowServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\product\ProductServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\productbranch\ProductBranchAvailabilityServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\purchase\PurchaseOrderServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\purchase\RouteValidatorTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\purchase\ShipmentCalculatorTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\report\ReportServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\returns\customer\CustomerReturnServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\returns\supplier\SupplierReturnServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\roles\AccessRoleServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\sales\SalesHistoryQueryServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\security\BranchAccessServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\security\UserPrincipalPermissionsTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\settings\LoginSettingsValidatorTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\settings\ThemeSettingsValidatorTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\stockchange\StockChangeServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\transfer\StockTransferServiceTest.java
-C:\Users\user\Documents\General erp\erp-app\erp-backend\src\test\java\com\company\erp\user\UserServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\auth\AuthServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\bank\BankResolverTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\bank\BankServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\batch\FifoConsumptionServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\dashboard\DashboardContentFilterTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\dashboard\DashboardServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\expense\ExpenseServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\finance\FinanceReportServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\inventory\BatchEntryServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\inventory\InventoryServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\inventory\ProductCostServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\inventory\ProductCostsResponseTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\inventory\ProductStockServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\inventory\StockMutationServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\inventory\StockStatusTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\loan\LoanServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\notification\NotificationServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\payment\PaymentQueryServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\pos\OutsideItemServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\pos\PosCheckoutServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\product\importer\ProductImportRowServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\product\ProductServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\productbranch\ProductBranchAvailabilityServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\purchase\PurchaseOrderServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\purchase\RouteValidatorTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\purchase\ShipmentCalculatorTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\report\ReportServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\returns\customer\CustomerReturnServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\returns\supplier\SupplierReturnServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\roles\AccessRoleServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\sales\SalesHistoryQueryServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\security\BranchAccessServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\security\UserPrincipalPermissionsTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\settings\LoginSettingsValidatorTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\settings\ThemeSettingsValidatorTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\stockchange\StockChangeServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\transfer\StockTransferServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\user\UserServiceTest.java
+C:\Users\user\Documents\General erp test\erp-app\erp-backend\src\test\java\com\company\erp\warehouse\WarehouseSettlementServiceTest.java

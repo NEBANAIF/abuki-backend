@@ -18,11 +18,13 @@ public record SaleItemResponse(
         BigDecimal unitPrice,
         BigDecimal lineTotal,
         BigDecimal cogs,
-        List<SaleBatchAllocationResponse> allocations
+        List<SaleBatchAllocationResponse> allocations,
+        int outsideQuantity,
+        String outsideSeller
 ) {
     public SaleItemResponse withoutCost() {
         return new SaleItemResponse(productId, productName, sku, quantity, unitPrice, lineTotal, null,
-                allocations.stream().map(SaleBatchAllocationResponse::withoutCost).toList());
+                allocations.stream().map(SaleBatchAllocationResponse::withoutCost).toList(), outsideQuantity, outsideSeller);
     }
 
     public static SaleItemResponse from(SaleItem item) {
@@ -33,6 +35,7 @@ public record SaleItemResponse(
         return new SaleItemResponse(
                 item.getProduct().getId(), item.getProduct().getName(), item.getProduct().getSku(),
                 item.getQuantity(), item.getUnitPrice(), item.getLineTotal(), cogs,
-                item.getAllocations().stream().map(SaleBatchAllocationResponse::from).toList());
+                item.getAllocations().stream().map(SaleBatchAllocationResponse::from).toList(),
+                item.getOutsideQuantity(), item.getOutsideSeller());
     }
 }

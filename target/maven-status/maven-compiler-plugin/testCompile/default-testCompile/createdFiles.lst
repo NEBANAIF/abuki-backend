@@ -10,6 +10,7 @@ com\company\erp\expense\ExpenseServiceTest.class
 com\company\erp\finance\FinanceReportServiceTest.class
 com\company\erp\loan\LoanServiceTest.class
 com\company\erp\security\UserPrincipalPermissionsTest.class
+com\company\erp\warehouse\WarehouseSettlementServiceTest.class
 com\company\erp\purchase\PurchaseOrderServiceTest.class
 com\company\erp\purchase\RouteValidatorTest.class
 com\company\erp\bank\BankServiceTest.class
@@ -26,6 +27,7 @@ com\company\erp\pos\PosCheckoutServiceTest.class
 com\company\erp\notification\NotificationServiceTest.class
 com\company\erp\productbranch\ProductBranchAvailabilityServiceTest.class
 com\company\erp\security\BranchAccessServiceTest.class
+com\company\erp\pos\OutsideItemServiceTest.class
 com\company\erp\roles\AccessRoleServiceTest.class
 com\company\erp\inventory\StockMutationServiceTest.class
 com\company\erp\inventory\ProductStockServiceTest.class
