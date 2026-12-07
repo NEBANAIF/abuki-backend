@@ -31,10 +31,14 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Turns stock the warehouse gave out into real sales, once the admin knows who got what: "of the 15 cartons, 10 went to
+ * Turns an approved give-out into real sales, once the admin knows who got what: "of the 15 cartons, 10 went to
  * Abebe (paid), 5 to Kebede (on loan)". Each part becomes an ordinary sale (so payments, loans, the ledger, profit and
- * reports all work as usual) - but the units already left the shelf when they were given out, so the sale claims them,
- * with their real batch costs, instead of taking stock out a second time.
+ * reports all work as usual).
+ * <p>
+ * A give-out takes NO stock when it is recorded or approved: the stock leaves the shelf here, as each sale is made
+ * (first-in-first-out, at real batch costs), and only if the whole call succeeds. A pending or rejected request cannot
+ * be settled. (A give-out recorded before approval existed already took its stock - it carries its batch allocations,
+ * and its sales claim those units instead of taking stock out a second time.)
  * Everything in one call succeeds or fails together.
  */
 @Service
@@ -60,6 +64,11 @@ public class WarehouseSettlementService {
             throw new BusinessRuleViolationException("Only stock that was given out can be settled into sales");
         }
         branchAccessService.assertCanWriteToBranch(entry.getBranch().getId());
+        if (entry.getStatus() != WarehouseEntryStatus.APPROVED) {
+            throw new BusinessRuleViolationException(entry.getStatus() == WarehouseEntryStatus.REJECTED
+                    ? "This request was rejected, so it cannot be settled"
+                    : "This request must be approved before it can be settled");
+        }
 
         int total = request.lines().stream().mapToInt(SettlementLineRequest::quantity).sum();
         if (total > entry.getUnsettledQuantity()) {
@@ -74,7 +83,9 @@ public class WarehouseSettlementService {
         }
         User admin = userRepository.findById(branchAccessService.currentUser().getUserId()).orElseThrow();
 
-        // The sales take their units (and costs) from what this entry already took off the shelf, oldest first.
+        // A give-out recorded the old way already took its units off the shelf: its sales claim those (and their costs).
+        // Otherwise the stock has not moved yet, and each sale takes its own units off the shelf, oldest first.
+        boolean alreadyTaken = !entry.getAllocations().isEmpty();
         PosCheckoutService.StockSource source = (product, quantity) -> claim(entry, quantity);
 
         List<String> saleNumbers = new ArrayList<>();
@@ -97,7 +108,10 @@ public class WarehouseSettlementService {
                     saleDate.plusDays(DEFAULT_LOAN_DAYS),
                     method == PaymentMethod.BANK ? line.bankId() : null);
 
-            SaleResponse sale = posCheckoutService.checkout(checkout, PosCheckoutService.SaleContext.fromIssuedStock(saleDate, source));
+            PosCheckoutService.SaleContext context = alreadyTaken
+                    ? PosCheckoutService.SaleContext.fromIssuedStock(saleDate, source)
+                    : new PosCheckoutService.SaleContext(null, saleDate, true, null);
+            SaleResponse sale = posCheckoutService.checkout(checkout, context);
             saleNumbers.add(sale.saleNumber());
 
             WarehouseIssueSettlement link = new WarehouseIssueSettlement();

@@ -41,8 +41,11 @@ public class NotificationService {
     /** referenceType of the notification that announces a held manual stock change. */
     public static final String STOCK_CHANGE_REQUEST = "STOCK_CHANGE_REQUEST";
 
-    /** referenceType of a "warehouse gave out stock" notification: its referenceId is the warehouse entry to settle. */
+    /** referenceType of a "warehouse gave out stock" request: its referenceId is the warehouse entry to approve, then settle. */
     public static final String WAREHOUSE_ENTRY = "WAREHOUSE_ENTRY";
+
+    /** referenceType of a "warehouse received stock" request: its referenceId is the warehouse entry whose approval adds the stock. */
+    public static final String WAREHOUSE_RECEIVE = "WAREHOUSE_RECEIVE";
 
     private static final int MESSAGE_MAX = 500;
 
@@ -96,6 +99,11 @@ public class NotificationService {
         if (movementType == StockMovementType.SALE || movementType == StockMovementType.SALE_VOID) {
             return;
         }
+        // Warehouse receipts and give-outs are announced when the operator records them, as a request waiting for the
+        // admin (see WarehouseService) - not a second time when the stock actually moves.
+        if (movementType == StockMovementType.WAREHOUSE_RECEIPT || movementType == StockMovementType.WAREHOUSE_ISSUE) {
+            return;
+        }
         // Manual changes (added batch, adjustment, damaged, lost) are announced when they are
         // entered, as a stock change waiting for approval - not a second time when they are applied.
         if (movementType == StockMovementType.BATCH_ADDED || movementType == StockMovementType.ADJUSTMENT
@@ -106,9 +114,7 @@ public class NotificationService {
         String message = product.getName() + ": " + (quantity > 0 ? "+" : "") + quantity + unit
                 + " at " + branch.getName()
                 + (reason == null || reason.isBlank() ? "" : " — " + reason.trim());
-        boolean linked = movementType == StockMovementType.WAREHOUSE_ISSUE;
-        record(NotificationType.STOCK_CHANGE, stockTitle(movementType), message, branch, actor,
-                linked ? referenceType : null, linked ? referenceId : null);
+        record(NotificationType.STOCK_CHANGE, stockTitle(movementType), message, branch, actor, null, null);
     }
 
     /** The give-out was fully settled into sales: its notification no longer needs anybody's review. */
@@ -119,6 +125,19 @@ public class NotificationService {
                 n.setReviewStatus(ReviewStatus.APPROVED);
                 n.setReviewedBy(by);
                 n.setReviewedAt(Instant.now());
+            }
+        }
+    }
+
+    /** A warehouse request (receipt or give-out) was approved or rejected: mirror that on its notification. */
+    @Transactional
+    public void resolveWarehouseEntry(UUID entryId, ReviewStatus status, User reviewer) {
+        for (String type : List.of(WAREHOUSE_RECEIVE, WAREHOUSE_ENTRY)) {
+            for (Notification n : notificationRepository.findByReferenceTypeAndReferenceId(type, entryId)) {
+                n.setReviewStatus(status);
+                n.setReviewedBy(reviewer);
+                n.setReviewedAt(Instant.now());
+                ensureRead(n.getId(), reviewer.getId());
             }
         }
     }
@@ -226,6 +245,11 @@ public class NotificationService {
         if (STOCK_CHANGE_REQUEST.equals(n.getReferenceType())) {
             throw new BusinessRuleViolationException(
                     "This stock change is approved or rejected from the Batches page");
+        }
+        // Same for a warehouse request: approving it is what adds the stock (receipt) or opens the settle step (give-out).
+        if (WAREHOUSE_RECEIVE.equals(n.getReferenceType()) || WAREHOUSE_ENTRY.equals(n.getReferenceType())) {
+            throw new BusinessRuleViolationException(
+                    "This warehouse request is approved or rejected through the warehouse, not the plain feed");
         }
     }
 

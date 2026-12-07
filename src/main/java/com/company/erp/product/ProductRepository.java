@@ -25,12 +25,21 @@ public interface ProductRepository extends JpaRepository<Product, UUID>, JpaSpec
 
     Optional<Product> findFirstByOutsideItemTrueAndNameIgnoreCase(String name);
 
+    List<Product> findByOutsideItemTrue();
+
     /** idFilter: when not null, only products with one of these ids (an empty set matches nothing). */
     default Page<Product> search(boolean activeOnly, String search, Set<UUID> idFilter, Pageable pageable) {
+        return search(activeOnly, search, idFilter, Set.of(), pageable);
+    }
+
+    /** alsoListed: products that count as active here even though they are hidden (see ProductService.search). */
+    default Page<Product> search(boolean activeOnly, String search, Set<UUID> idFilter, Set<UUID> alsoListed, Pageable pageable) {
         Specification<Product> spec = (root, query, cb) -> {
             List<Predicate> p = new ArrayList<>();
             if (activeOnly) {
-                p.add(cb.isTrue(root.<Boolean>get("active")));
+                p.add(alsoListed.isEmpty()
+                        ? cb.isTrue(root.<Boolean>get("active"))
+                        : cb.or(cb.isTrue(root.<Boolean>get("active")), root.get("id").in(alsoListed)));
             }
             if (SearchSpecs.hasText(search)) {
                 String term = search.trim();

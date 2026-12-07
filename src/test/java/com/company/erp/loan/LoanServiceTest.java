@@ -42,6 +42,8 @@ class LoanServiceTest {
     @Mock private BranchAccessService branchAccessService;
     @Mock private UserRepository userRepository;
     @Mock private BankRepository bankRepository;
+    @Mock private LoanSettlementRepository loanSettlementRepository;
+    @Mock private com.company.erp.returns.customer.CustomerReturnItemRepository customerReturnItemRepository;
     @Mock private com.company.erp.finance.FinancialTransactionService financialTransactionService;
 
     private LoanService service;
@@ -53,7 +55,8 @@ class LoanServiceTest {
     @BeforeEach
     void setUp() {
         service = new LoanService(loanRepository, paymentRepository, branchAccessService, userRepository,
-                financialTransactionService, new BankResolver(bankRepository));
+                financialTransactionService, new BankResolver(bankRepository),
+                loanSettlementRepository, customerReturnItemRepository);
 
         boleStore = new Branch();
         boleStore.setName("Bole Store");

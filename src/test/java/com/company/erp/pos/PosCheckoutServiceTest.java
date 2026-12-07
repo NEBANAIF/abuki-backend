@@ -46,6 +46,7 @@ import java.util.UUID;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -260,6 +261,48 @@ class PosCheckoutServiceTest {
     private void stockIsAvailable() {
         when(stockMutationService.issueStock(any(), any(), any(Integer.class), any(), any(), any(), any(), any()))
                 .thenReturn(List.of(new BatchConsumption(UUID.randomUUID(), "BATCH-BOLE-0001", 20, BigDecimal.valueOf(110))));
+    }
+
+    @Test
+    void boughtNextDoorInALargerLotThanSoldLeavesTheRestInStockAndAllOfItIsPaidFor() {
+        when(stockMutationService.issueStock(any(), any(), any(Integer.class), any(), any(), any(), any(), any()))
+                .thenReturn(List.of(new BatchConsumption(UUID.randomUUID(), "BATCH-BOLE-0002", 7, BigDecimal.valueOf(100))));
+        var outside = new com.company.erp.pos.dto.OutsideBuyRequest(null, 10, BigDecimal.valueOf(100), "Next door", null,
+                PaymentMethod.CASH, null, null);   // 10 bought at 100 each, but only 7 sold
+        var request = new CheckoutRequest(
+                branchId, null, List.of(new CheckoutItemRequest(productId, 7, BigDecimal.valueOf(150), null, outside)),
+                null, PaymentMethod.CASH, BigDecimal.valueOf(1050), null, null, null, null);
+
+        service.checkout(request);
+
+        // all 10 units go into stock; the sale then takes its 7 and 3 stay on the shelf
+        verify(stockMutationService).receiveStock(any(), any(), eq(10), eq(BigDecimal.valueOf(100)), any(),
+                eq(com.company.erp.stockhistory.StockMovementType.BATCH_ADDED), any(), any(),
+                eq(com.company.erp.stockhistory.StockReferenceType.SALE), any());
+        ArgumentCaptor<Payment> saved = ArgumentCaptor.forClass(Payment.class);
+        verify(paymentRepository, org.mockito.Mockito.times(2)).save(saved.capture());
+        Payment out = saved.getAllValues().stream()
+                .filter(p -> p.getDirection() == com.company.erp.payment.PaymentDirection.OUT).findFirst().orElseThrow();
+        assertThat(out.getAmount()).isEqualByComparingTo("1000");   // all 10 units are paid to the other shop
+    }
+
+    @Test
+    void goodsBoughtNextDoorAndPaidAtOnceAreRegisteredAsMoneyPaidOut() {
+        stockIsAvailable();
+        var outside = new com.company.erp.pos.dto.OutsideBuyRequest(null, null, BigDecimal.valueOf(100), "Next door", null,
+                PaymentMethod.CASH, null, null);   // 20 bought at 100 each, paid in full now
+        var request = new CheckoutRequest(
+                branchId, null, List.of(new CheckoutItemRequest(productId, 20, BigDecimal.valueOf(150), null, outside)),
+                null, PaymentMethod.CASH, BigDecimal.valueOf(3000), null, null, null, null);
+
+        service.checkout(request);
+
+        ArgumentCaptor<Payment> saved = ArgumentCaptor.forClass(Payment.class);
+        verify(paymentRepository, org.mockito.Mockito.times(2)).save(saved.capture());   // the customer's payment + the one to the shop
+        Payment out = saved.getAllValues().stream()
+                .filter(p -> p.getDirection() == com.company.erp.payment.PaymentDirection.OUT).findFirst().orElseThrow();
+        assertThat(out.getAmount()).isEqualByComparingTo("2000");
+        assertThat(out.getReferenceType()).isEqualTo(com.company.erp.payment.PaymentReferenceType.SUPPLIER_PAYMENT);
     }
 
     @Test

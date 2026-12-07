@@ -34,6 +34,7 @@ public class PaymentQueryService {
     private final BranchAccessService branchAccessService;
     private final SaleRepository saleRepository;
     private final LoanRepository loanRepository;
+    private final com.company.erp.debt.DebtRepository debtRepository;
     private final ContentAccess contentAccess;
 
     @Transactional(readOnly = true)
@@ -68,11 +69,15 @@ public class PaymentQueryService {
     private Map<UUID, String> referenceNumbers(Collection<Payment> payments) {
         Set<UUID> saleIds = new HashSet<>();
         Set<UUID> loanIds = new HashSet<>();
+        Set<UUID> supplierIds = new HashSet<>();
         for (Payment p : payments) {
             if (p.getReferenceType() == PaymentReferenceType.SALE) {
                 saleIds.add(p.getReferenceId());
             } else if (p.getReferenceType() == PaymentReferenceType.LOAN_PAYMENT) {
                 loanIds.add(p.getReferenceId());
+            } else if (p.getReferenceType() == PaymentReferenceType.SUPPLIER_PAYMENT
+                    || p.getReferenceType() == PaymentReferenceType.CUSTOMER_REFUND) {
+                supplierIds.add(p.getReferenceId());
             }
         }
 
@@ -83,6 +88,16 @@ public class PaymentQueryService {
         if (!loanIds.isEmpty()) {
             loanRepository.findAllById(loanIds)
                     .forEach(loan -> numbers.put(loan.getId(), loan.getSale().getSaleNumber()));
+        }
+        if (!supplierIds.isEmpty()) {
+            // A supplier payment points at the credit it repaid (shown by the lender's name) or, when goods bought next
+            // door were paid for at once, at the sale they were bought for (shown by the sale number).
+            debtRepository.findAllById(supplierIds).forEach(d -> numbers.put(d.getId(), d.getLenderName()));
+            Set<UUID> viaSale = new HashSet<>(supplierIds);
+            viaSale.removeAll(numbers.keySet());
+            if (!viaSale.isEmpty()) {
+                saleRepository.findAllById(viaSale).forEach(sale -> numbers.put(sale.getId(), sale.getSaleNumber()));
+            }
         }
         return numbers;
     }

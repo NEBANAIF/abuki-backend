@@ -24,15 +24,26 @@ public record LoanResponse(
         String status,
         LocalDate dueDate,
         Instant createdAt,
-        List<PaymentResponse> payments
+        List<PaymentResponse> payments,
+        String kind,
+        /** What the sale gave out, with units already returned - to pick what comes back. */
+        List<LoanItemResponse> items,
+        /** Settlements made with products (money payments are under payments). */
+        List<LoanSettlementResponse> settlements
 ) {
     public static LoanResponse from(Loan loan, List<PaymentResponse> payments) {
+        return from(loan, payments, List.of(), List.of());
+    }
+
+    public static LoanResponse from(Loan loan, List<PaymentResponse> payments, List<LoanItemResponse> items,
+                                    List<LoanSettlementResponse> settlements) {
         return new LoanResponse(
                 loan.getId(), loan.getCustomer().getId(), loan.getCustomer().getName(),
                 loan.getSale().getId(), loan.getSale().getSaleNumber(),
                 loan.getBranch().getId(), loan.getBranch().getName(),
                 loan.getOriginalAmount(), loan.getPaidAmount(), loan.getRemainingAmount(),
-                effectiveStatus(loan).name(), loan.getDueDate(), loan.getCreatedAt(), payments);
+                effectiveStatus(loan).name(), loan.getDueDate(), loan.getCreatedAt(), payments,
+                loan.getKind().name(), items, settlements);
     }
 
     /**

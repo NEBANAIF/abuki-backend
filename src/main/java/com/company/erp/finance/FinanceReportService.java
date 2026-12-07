@@ -46,6 +46,7 @@ public class FinanceReportService {
     private final CustomerReturnItemRepository customerReturnItemRepository;
     private final ExpenseRepository expenseRepository;
     private final FinancialTransactionRepository financialTransactionRepository;
+    private final com.company.erp.debt.DebtPaymentRepository debtPaymentRepository;
     private final BranchAccessService branchAccessService;
 
     @Transactional(readOnly = true)
@@ -68,7 +69,11 @@ public class FinanceReportService {
                 branchIds, fromInstant, toInstant);
         BigDecimal reversedCogs = customerReturnItemRepository.sumReversedCogsForBranchesInRange(
                 branchIds, fromInstant, toInstant);
-        BigDecimal totalExpenses = expenseRepository.sumForBranchesInRange(branchIds, from, to);
+        // Goods given to a supplier to settle a credit: worth (agreed value) minus cost. A gain lowers, a loss raises, the
+        // net cost figure; zero when the goods were valued at what they cost, which is the default.
+        BigDecimal exchangeGain = debtPaymentRepository.sumExchangeGainForBranchesInRange(branchIds, from, to);
+        BigDecimal totalExpenses = expenseRepository.sumForBranchesInRange(branchIds, from, to)
+                .subtract(exchangeGain == null ? BigDecimal.ZERO : exchangeGain);
 
         BigDecimal revenue = grossRevenue.subtract(refundedRevenue);
         BigDecimal cogs = grossCogs.subtract(reversedCogs);

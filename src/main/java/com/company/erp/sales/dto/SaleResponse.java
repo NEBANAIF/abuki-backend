@@ -41,6 +41,14 @@ public record SaleResponse(
                 items.stream().map(SaleItemResponse::withoutCost).toList());
     }
 
+    /** The same sale with, per batch allocation, how many units customers have already returned. */
+    public SaleResponse withReturns(java.util.function.ToIntFunction<UUID> returnedByAllocation) {
+        return new SaleResponse(id, saleNumber, branchId, branchName, customerId, customerName,
+                totalAmount, discountAmount, paidAmount, remainingAmount, paymentStatus, status, voidReason,
+                cogs, grossProfit, createdByName, createdAt,
+                items.stream().map(i -> i.withReturns(returnedByAllocation)).toList());
+    }
+
     public static SaleResponse from(Sale sale) {
         List<SaleItemResponse> items = sale.getItems().stream().map(SaleItemResponse::from).toList();
         BigDecimal cogs = items.stream().map(SaleItemResponse::cogs).reduce(BigDecimal.ZERO, BigDecimal::add);

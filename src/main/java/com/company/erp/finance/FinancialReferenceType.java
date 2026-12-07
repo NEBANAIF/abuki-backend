@@ -10,5 +10,9 @@ public enum FinancialReferenceType {
     EXPENSE,
     LOAN_PAYMENT,
     CUSTOMER_RETURN,
-    SALE_VOID
+    SALE_VOID,
+    /** A repayment / exchange step of a credit the business owes (My Credits & Loans). */
+    DEBT_PAYMENT,
+    /** A loan settled with products (money paid back to the borrower for the difference). */
+    LOAN_SETTLEMENT
 }

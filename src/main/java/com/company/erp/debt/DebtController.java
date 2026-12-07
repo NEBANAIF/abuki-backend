@@ -5,6 +5,8 @@ import com.company.erp.debt.dto.DebtPaymentRequest;
 import com.company.erp.debt.dto.DebtRequest;
 import com.company.erp.debt.dto.DebtResponse;
 import com.company.erp.debt.dto.DebtSummaryResponse;
+import com.company.erp.debt.dto.ExchangeQuoteResponse;
+import com.company.erp.debt.dto.ExchangeSettlementRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
@@ -73,5 +75,20 @@ public class DebtController {
     @PreAuthorize("hasAuthority('DEBT_MANAGE')")
     public DebtResponse recordPayment(@PathVariable UUID id, @Valid @RequestBody DebtPaymentRequest request) {
         return debtService.recordPayment(id, request);
+    }
+
+    /** Settle (part of) a credit by giving the supplier products - same product or a different one. */
+    @PostMapping("/{id}/exchanges")
+    @PreAuthorize("hasAuthority('DEBT_MANAGE')")
+    public DebtResponse settleByExchange(@PathVariable UUID id, @Valid @RequestBody ExchangeSettlementRequest request) {
+        return debtService.settleByExchange(id, request);
+    }
+
+    /** The default value of giving some units of a product: what they cost us (FIFO), and how many are in stock. */
+    @GetMapping("/{id}/exchange-quote")
+    @PreAuthorize("hasAuthority('DEBT_MANAGE')")
+    public ExchangeQuoteResponse exchangeQuote(@PathVariable UUID id, @RequestParam UUID productId,
+                                               @RequestParam UUID branchId, @RequestParam(defaultValue = "1") int quantity) {
+        return debtService.quoteExchange(id, productId, branchId, quantity);
     }
 }

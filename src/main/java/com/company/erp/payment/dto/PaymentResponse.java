@@ -26,7 +26,9 @@ public record PaymentResponse(
         String bankAccountNumber,
         String accountReference,
         String receivedByName,
-        Instant createdAt
+        Instant createdAt,
+        /** IN = money received, OUT = money paid out (a supplier payment). */
+        String direction
 ) {
     /** Without the reference number or the bank account number (safe default). */
     public static PaymentResponse from(Payment p) {
@@ -40,6 +42,6 @@ public record PaymentResponse(
                 p.getBank() != null ? p.getBank().getId() : null,
                 p.getBankName(),
                 showBankAccount && p.getBank() != null ? p.getBank().getAccountNumber() : null,
-                p.getAccountReference(), p.getReceivedBy().getName(), p.getCreatedAt());
+                p.getAccountReference(), p.getReceivedBy().getName(), p.getCreatedAt(), p.getDirection().name());
     }
 }

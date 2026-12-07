@@ -56,6 +56,10 @@ class CustomerReturnServiceTest {
     @Mock private com.company.erp.finance.FinancialTransactionService financialTransactionService;
     @Mock private LoanRepository loanRepository;
     @Mock private LoanService loanService;
+    @Mock private com.company.erp.debt.DebtRepository debtRepository;
+    @Mock private com.company.erp.debt.DebtService debtService;
+    @Mock private com.company.erp.payment.PaymentRepository paymentRepository;
+    @Mock private com.company.erp.bank.BankResolver bankResolver;
 
     private CustomerReturnService service;
 
@@ -71,7 +75,8 @@ class CustomerReturnServiceTest {
     void setUp() {
         service = new CustomerReturnService(customerReturnRepository, customerReturnItemRepository,
                 saleRepository, userRepository, branchAccessService, stockMutationService,
-                financialTransactionService, loanRepository, loanService);
+                financialTransactionService, loanRepository, loanService,
+                debtRepository, debtService, paymentRepository, bankResolver);
 
         boleStore = new Branch();
         boleStore.setName("Bole Store");
@@ -340,5 +345,122 @@ class CustomerReturnServiceTest {
         } catch (ReflectiveOperationException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    // ------------------------------------------------------------------ settlement: later, partial, exchange
+
+    private com.company.erp.debt.Debt obligation() {
+        com.company.erp.debt.Debt debt = new com.company.erp.debt.Debt();
+        setId(debt, UUID.randomUUID());
+        debt.setStatus(com.company.erp.debt.DebtStatus.OPEN);
+        debt.setTotalAmount(BigDecimal.valueOf(750));
+        debt.setPaidAmount(BigDecimal.ZERO);
+        debt.setRemainingAmount(BigDecimal.valueOf(750));
+        com.company.erp.debt.DebtItem item = new com.company.erp.debt.DebtItem();
+        setId(item, UUID.randomUUID());
+        item.setProduct(product);
+        item.setQuantity(5);
+        item.setUnitCost(BigDecimal.valueOf(150));
+        debt.addItem(item);
+        when(debtService.createForCustomerReturn(any(), any(), any(), any(), any())).thenReturn(debt);
+        return debt;
+    }
+
+    private CreateCustomerReturnRequest later(com.company.erp.returns.customer.CustomerReturnSettlementType type,
+                                              BigDecimal refundNow, java.time.LocalDate expected,
+                                              List<CreateCustomerReturnRequest.ExchangeLine> lines) {
+        return new CreateCustomerReturnRequest(saleId,
+                List.of(new CreateCustomerReturnItemRequest(allocation.getId(), 5, true)),
+                type, expected, refundNow, null, null, null, lines);
+    }
+
+    @Test
+    void aRefundLeftForLaterIsRegisteredAsAnOpenObligationAndPaysNothingNow() {
+        var debt = obligation();
+        var expected = java.time.LocalDate.now().plusDays(7);
+
+        var result = service.create(later(com.company.erp.returns.customer.CustomerReturnSettlementType.MONEY_REFUND,
+                BigDecimal.ZERO, expected, null));
+
+        verify(debtService).createForCustomerReturn(any(), eq("Walk-in customer"), eq(BigDecimal.valueOf(750)), eq(expected), any());
+        verify(debtService, never()).recordPayment(any(), any());
+        verify(paymentRepository, never()).save(any());
+        verify(financialTransactionService, never()).record(eq(boleStore),
+                eq(com.company.erp.finance.FinancialTransactionType.PAYMENT_OUT), any(), any(), any(), any());
+        // revenue is reversed now regardless of when the money goes back
+        verify(financialTransactionService).record(eq(boleStore),
+                eq(com.company.erp.finance.FinancialTransactionType.SALE_REVENUE),
+                eq(BigDecimal.valueOf(-750)), any(), eq(com.company.erp.finance.FinancialReferenceType.CUSTOMER_RETURN), any());
+        assertThat(result.settlementStatus()).isEqualTo("OPEN");
+        assertThat(result.expectedDate()).isEqualTo(expected);
+        assertThat(result.obligationId()).isEqualTo(debt.getId());
+    }
+
+    @Test
+    void aPartialRefundPaysThatNowAndLeavesTheRestOwed() {
+        var debt = obligation();
+
+        service.create(later(com.company.erp.returns.customer.CustomerReturnSettlementType.MONEY_REFUND,
+                BigDecimal.valueOf(250), java.time.LocalDate.now().plusDays(3), null));
+
+        var paid = org.mockito.ArgumentCaptor.forClass(com.company.erp.debt.dto.DebtPaymentRequest.class);
+        verify(debtService).recordPayment(eq(debt.getId()), paid.capture());
+        assertThat(paid.getValue().amount()).isEqualByComparingTo("250");
+        assertThat(paid.getValue().branchId()).isEqualTo(boleStore.getId());
+    }
+
+    @Test
+    void aRefundPaidInFullAtOnceNeedsNoObligationAndIsRegisteredAsAPaymentOut() {
+        var captor = org.mockito.ArgumentCaptor.forClass(com.company.erp.payment.Payment.class);
+
+        service.create(new CreateCustomerReturnRequest(saleId,
+                List.of(new CreateCustomerReturnItemRequest(allocation.getId(), 5, true))));
+
+        verify(debtService, never()).createForCustomerReturn(any(), any(), any(), any(), any());
+        verify(paymentRepository).save(captor.capture());
+        assertThat(captor.getValue().getDirection()).isEqualTo(com.company.erp.payment.PaymentDirection.OUT);
+        assertThat(captor.getValue().getReferenceType()).isEqualTo(com.company.erp.payment.PaymentReferenceType.CUSTOMER_REFUND);
+        assertThat(captor.getValue().getAmount()).isEqualByComparingTo("750");
+    }
+
+    @Test
+    void aSameProductExchangeGivesTheProductAgainThroughTheObligation() {
+        var debt = obligation();
+
+        service.create(later(com.company.erp.returns.customer.CustomerReturnSettlementType.EXCHANGE_SAME, null,
+                java.time.LocalDate.now().plusDays(2),
+                List.of(new CreateCustomerReturnRequest.ExchangeLine(product.getId(), 2, null))));
+
+        var exchange = org.mockito.ArgumentCaptor.forClass(com.company.erp.debt.dto.ExchangeSettlementRequest.class);
+        verify(debtService).settleByExchange(eq(debt.getId()), exchange.capture());
+        assertThat(exchange.getValue().type()).isEqualTo(com.company.erp.debt.DebtSettlementType.EXCHANGE_SAME);
+        assertThat(exchange.getValue().lines()).hasSize(1);
+        assertThat(exchange.getValue().lines().get(0).debtItemId()).isEqualTo(debt.getItems().get(0).getId());
+        verify(debtService, never()).recordPayment(any(), any());
+    }
+
+    @Test
+    void aDifferentProductExchangeIsSettledAtTheAgreedValue() {
+        var debt = obligation();
+        var other = UUID.randomUUID();
+
+        service.create(later(com.company.erp.returns.customer.CustomerReturnSettlementType.EXCHANGE_DIFFERENT, null, null,
+                List.of(new CreateCustomerReturnRequest.ExchangeLine(other, 3, BigDecimal.valueOf(200)))));
+
+        var exchange = org.mockito.ArgumentCaptor.forClass(com.company.erp.debt.dto.ExchangeSettlementRequest.class);
+        verify(debtService).settleByExchange(eq(debt.getId()), exchange.capture());
+        assertThat(exchange.getValue().type()).isEqualTo(com.company.erp.debt.DebtSettlementType.EXCHANGE_DIFFERENT);
+        assertThat(exchange.getValue().lines().get(0).unitValue()).isEqualByComparingTo("200");
+    }
+
+    @Test
+    void anExchangeWithNothingGivenYetIsLeftEntirelyForLater() {
+        obligation();
+
+        service.create(later(com.company.erp.returns.customer.CustomerReturnSettlementType.EXCHANGE_SAME, null,
+                java.time.LocalDate.now().plusDays(5), null));
+
+        verify(debtService, never()).settleByExchange(any(), any());
+        verify(debtService, never()).recordPayment(any(), any());
     }
 }

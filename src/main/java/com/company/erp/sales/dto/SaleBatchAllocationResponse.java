@@ -11,6 +11,7 @@ import java.util.UUID;
  * CustomerReturnItem's javadoc: returns are validated per-allocation, not
  * per-batch, since a product can appear in multiple allocations across
  * different sales or even different lines of the same sale).
+ * returnedQuantity is how many of these units customers have already returned (filled in on the sale detail only).
  */
 public record SaleBatchAllocationResponse(
         UUID id,
@@ -18,15 +19,20 @@ public record SaleBatchAllocationResponse(
         String batchNumber,
         int quantityAllocated,
         BigDecimal unitCost,
-        BigDecimal lineCost
+        BigDecimal lineCost,
+        int returnedQuantity
 ) {
     public SaleBatchAllocationResponse withoutCost() {
-        return new SaleBatchAllocationResponse(id, batchId, batchNumber, quantityAllocated, null, null);
+        return new SaleBatchAllocationResponse(id, batchId, batchNumber, quantityAllocated, null, null, returnedQuantity);
+    }
+
+    public SaleBatchAllocationResponse withReturned(int returned) {
+        return new SaleBatchAllocationResponse(id, batchId, batchNumber, quantityAllocated, unitCost, lineCost, returned);
     }
 
     public static SaleBatchAllocationResponse from(SaleBatchAllocation a) {
         return new SaleBatchAllocationResponse(
                 a.getId(), a.getBatch().getId(), a.getBatch().getBatchNumber(),
-                a.getQuantityAllocated(), a.getUnitCost(), a.getLineCost());
+                a.getQuantityAllocated(), a.getUnitCost(), a.getLineCost(), 0);
     }
 }

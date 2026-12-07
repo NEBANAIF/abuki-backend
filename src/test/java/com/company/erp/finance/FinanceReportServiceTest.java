@@ -34,6 +34,7 @@ class FinanceReportServiceTest {
     @Mock private CustomerReturnItemRepository customerReturnItemRepository;
     @Mock private ExpenseRepository expenseRepository;
     @Mock private FinancialTransactionRepository financialTransactionRepository;
+    @Mock private com.company.erp.debt.DebtPaymentRepository debtPaymentRepository;
     @Mock private BranchAccessService branchAccessService;
 
     private FinanceReportService service;
@@ -46,7 +47,9 @@ class FinanceReportServiceTest {
     void setUp() {
         service = new FinanceReportService(saleRepository, saleBatchAllocationRepository,
                 customerReturnItemRepository, expenseRepository, financialTransactionRepository,
-                branchAccessService);
+                debtPaymentRepository, branchAccessService);
+        lenient().when(debtPaymentRepository.sumExchangeGainForBranchesInRange(anyList(), any(), any()))
+                .thenReturn(BigDecimal.ZERO);
 
         lenient().when(branchAccessService.resolveReadableBranchIds(any(), any()))
                 .thenReturn(List.of(branchId));
@@ -93,6 +96,25 @@ class FinanceReportServiceTest {
         assertThat(result.netProfit()).isEqualByComparingTo("600");
         // 600 / 3000 * 100 = 20.00
         assertThat(result.profitMarginPercent()).isEqualByComparingTo("20.00");
+    }
+
+    @Test
+    void aGainOnGoodsGivenToASupplierRaisesNetProfitAndALossLowersIt() {
+        when(saleRepository.sumRevenueForBranchesInRange(anyList(), eq(SaleStatus.COMPLETED), any(), any()))
+                .thenReturn(BigDecimal.valueOf(3000));
+        when(saleBatchAllocationRepository.sumCogsForBranchesInRange(anyList(), eq(SaleStatus.COMPLETED), any(), any()))
+                .thenReturn(BigDecimal.valueOf(2200));
+        when(expenseRepository.sumForBranchesInRange(anyList(), any(), any())).thenReturn(BigDecimal.valueOf(200));
+        // Goods that cost 60 were credited to a supplier at 100: a gain of 40.
+        when(debtPaymentRepository.sumExchangeGainForBranchesInRange(anyList(), any(), any())).thenReturn(BigDecimal.valueOf(40));
+
+        var gain = service.getPnL(BranchAccessService.BranchScope.SPECIFIC, branchId, from, to);
+        assertThat(gain.grossProfit()).isEqualByComparingTo("800");          // sales profit is untouched
+        assertThat(gain.netProfit()).isEqualByComparingTo("640");            // 800 - 200 + 40
+
+        when(debtPaymentRepository.sumExchangeGainForBranchesInRange(anyList(), any(), any())).thenReturn(BigDecimal.valueOf(-25));
+        var loss = service.getPnL(BranchAccessService.BranchScope.SPECIFIC, branchId, from, to);
+        assertThat(loss.netProfit()).isEqualByComparingTo("575");            // 800 - 200 - 25
     }
 
     @Test

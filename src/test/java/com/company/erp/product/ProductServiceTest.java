@@ -78,6 +78,31 @@ class ProductServiceTest {
     }
 
     @Test
+    void anItemBoughtOutsideIsListedWhileUnitsAreLeftAndHiddenWhenNoneAre() {
+        UUID leftId = UUID.randomUUID();
+        UUID goneId = UUID.randomUUID();
+        Product left = productWithSku("OUT-LEFT");
+        Product gone = productWithSku("OUT-GONE");
+        setId(left, leftId);
+        setId(gone, goneId);
+        Map<UUID, Integer> available = new HashMap<>();
+        available.put(leftId, 3);     // 3 came back / were left over
+        available.put(goneId, 0);
+        when(productStockService.availableByProduct(any(), isNull())).thenReturn(available);
+        when(productRepository.findByOutsideItemTrue()).thenReturn(List.of(left, gone));
+        when(productRepository.search(eq(true), isNull(), isNull(), any(), any()))
+                .thenAnswer(inv -> new org.springframework.data.domain.PageImpl<>(List.of(left)));
+
+        service.search(true, null, null, false,
+                com.company.erp.security.BranchAccessService.BranchScope.ALL, null, null, PageRequest.of(0, 20));
+
+        @SuppressWarnings("unchecked")
+        org.mockito.ArgumentCaptor<Set<UUID>> alsoListed = org.mockito.ArgumentCaptor.forClass(Set.class);
+        verify(productRepository).search(eq(true), isNull(), isNull(), alsoListed.capture(), any());
+        assertThat(alsoListed.getValue()).containsExactly(leftId);   // the one with stock; the empty one stays hidden
+    }
+
+    @Test
     void createsAProductWhenTheSkuIsNew() {
         when(productRepository.existsBySkuIgnoreCase("CBL-2.5")).thenReturn(false);
 

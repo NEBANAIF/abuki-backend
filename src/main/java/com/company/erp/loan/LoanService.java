@@ -6,7 +6,9 @@ import com.company.erp.common.exception.ResourceNotFoundException;
 import com.company.erp.finance.FinancialReferenceType;
 import com.company.erp.finance.FinancialTransactionService;
 import com.company.erp.finance.FinancialTransactionType;
+import com.company.erp.loan.dto.LoanItemResponse;
 import com.company.erp.loan.dto.LoanResponse;
+import com.company.erp.loan.dto.LoanSettlementResponse;
 import com.company.erp.loan.dto.LoanSummaryResponse;
 import com.company.erp.loan.dto.RecordLoanPaymentRequest;
 import com.company.erp.bank.BankResolver;
@@ -47,6 +49,8 @@ public class LoanService {
     private final UserRepository userRepository;
     private final FinancialTransactionService financialTransactionService;
     private final BankResolver bankResolver;
+    private final LoanSettlementRepository loanSettlementRepository;
+    private final com.company.erp.returns.customer.CustomerReturnItemRepository customerReturnItemRepository;
 
     /**
      * Called exclusively from PosCheckoutService, inside the same
@@ -58,6 +62,12 @@ public class LoanService {
      */
     @Transactional
     public Loan createFromSale(Sale sale, LocalDate requestedDueDate) {
+        return createFromSale(sale, requestedDueDate, LoanKind.CREDIT_SALE);
+    }
+
+    /** kind STORE_CREDIT marks products given to a neighbouring store on credit ("give on credit" at POS). */
+    @Transactional
+    public Loan createFromSale(Sale sale, LocalDate requestedDueDate, LoanKind kind) {
         if (sale.getCustomer() == null) {
             throw new BusinessRuleViolationException("A loan cannot be created for a sale with no customer");
         }
@@ -76,6 +86,7 @@ public class LoanService {
         loan.setPaidAmount(BigDecimal.ZERO);
         loan.setRemainingAmount(sale.getRemainingAmount());
         loan.setStatus(LoanStatus.OPEN);
+        loan.setKind(kind);
         loan.setDueDate(requestedDueDate != null ? requestedDueDate : LocalDate.now().plusDays(DEFAULT_DUE_DAYS));
 
         return loanRepository.save(loan);
@@ -128,7 +139,7 @@ public class LoanService {
         financialTransactionService.record(loan.getBranch(), FinancialTransactionType.PAYMENT_IN, request.amount(),
                 LocalDate.now(), FinancialReferenceType.LOAN_PAYMENT, loan.getId());
 
-        return LoanResponse.from(loan, paymentHistory(loan.getId()));
+        return detail(loan);
     }
 
     @Transactional(readOnly = true)
@@ -152,7 +163,36 @@ public class LoanService {
     public LoanResponse get(UUID id) {
         Loan loan = findOrThrow(id);
         branchAccessService.resolveReadableBranchId(loan.getBranch().getId());
-        return LoanResponse.from(loan, paymentHistory(id));
+        return detail(loan);
+    }
+
+    /** The loan with everything the Loans page needs: money payments, product settlements, and what can still come back. */
+    private LoanResponse detail(Loan loan) {
+        List<LoanItemResponse> items = loan.getSale().getItems().stream()
+                .flatMap(item -> item.getAllocations().stream().map(a -> new LoanItemResponse(
+                        a.getId(), item.getProduct().getId(), item.getProduct().getName(), item.getProduct().getUnit(),
+                        a.getBatch().getBatchNumber(), a.getQuantityAllocated(),
+                        customerReturnItemRepository.sumReturnedForAllocation(a.getId()), item.getUnitPrice())))
+                .toList();
+        List<LoanSettlementResponse> settlements = loanSettlementRepository
+                .findByLoanIdOrderBySettlementDateAscCreatedAtAsc(loan.getId()).stream()
+                .map(LoanSettlementResponse::from).toList();
+        return LoanResponse.from(loan, paymentHistory(loan.getId()), items, settlements);
+    }
+
+    /**
+     * A loan settled (in part) with products: the goods' value counts as paid on the loan and on its sale. Money is
+     * not involved here (the caller records any cash difference itself).
+     */
+    @Transactional
+    public void applyGoodsSettlement(Loan loan, BigDecimal credited) {
+        if (credited.signum() <= 0) {
+            return;
+        }
+        loan.setPaidAmount(loan.getPaidAmount().add(credited));
+        loan.setRemainingAmount(loan.getOriginalAmount().subtract(loan.getPaidAmount()));
+        loan.setStatus(deriveStatus(loan.getPaidAmount(), loan.getRemainingAmount()));
+        syncSaleWithLoan(loan, credited);
     }
 
     private List<PaymentResponse> paymentHistory(UUID loanId) {

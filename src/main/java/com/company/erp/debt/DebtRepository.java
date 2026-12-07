@@ -16,6 +16,11 @@ public interface DebtRepository extends JpaRepository<Debt, UUID>, JpaSpecificat
 
     java.util.Optional<Debt> findByPurchaseOrderId(UUID purchaseOrderId);
 
+    /** The refund obligations of these customer returns (at most one each). */
+    List<Debt> findByCustomerReturnIdIn(java.util.Collection<UUID> customerReturnIds);
+
+    java.util.Optional<Debt> findByCustomerReturnId(UUID customerReturnId);
+
     /**
      * outstandingOnly hides fully paid debts. overdueOnly keeps unpaid debts whose due date has passed
      * (OVERDUE is never stored - see DebtStatus). search matches the lender name or description.
