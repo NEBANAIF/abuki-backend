@@ -45,7 +45,11 @@ public record SaleResponse(
     /** The same sale with, per batch allocation, how many units customers have already returned. */
     public SaleResponse withReturns(java.util.function.ToIntFunction<UUID> returnedByAllocation) {
         return new SaleResponse(id, saleNumber, branchId, branchName, customerId, customerName,
+<<<<<<< HEAD
                 totalAmount, discountAmount, paidAmount, remainingAmount, paymentStatus, status, voidReason, remark,
+=======
+                totalAmount, discountAmount, paidAmount, remainingAmount, paymentStatus, status, voidReason,
+>>>>>>> 57981317f2c2d762c546c234ee295b73e5c272aa
                 cogs, grossProfit, createdByName, createdAt,
                 items.stream().map(i -> i.withReturns(returnedByAllocation)).toList());
     }
