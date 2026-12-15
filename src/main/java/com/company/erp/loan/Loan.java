@@ -64,4 +64,9 @@ public class Loan extends BaseEntity {
 
     @Column(name = "due_date", nullable = false)
     private LocalDate dueDate;
+
+    /** CREDIT_SALE (a sale not paid in full) or STORE_CREDIT (products given to a neighbouring store on credit). */
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private LoanKind kind = LoanKind.CREDIT_SALE;
 }

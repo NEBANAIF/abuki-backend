@@ -18,13 +18,16 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * One line of the warehouse log: "N units of product P were received (or given out) at this warehouse".
  * The operator records nothing else - no prices, no customers. For a given-out entry,
- * {@code unsettledQuantity} counts the units the admin has not yet turned into sales.
+ * {@code unsettledQuantity} counts the units the admin has not yet turned into sales (0 until the entry is approved).
+ * An entry with allocations was recorded the old way, when a give-out took its stock at once; a new give-out has none
+ * and takes its stock only as each sale is made.
  */
 @Getter
 @Setter
@@ -49,6 +52,18 @@ public class WarehouseEntry extends BaseEntity {
 
     @Column(name = "unsettled_quantity", nullable = false)
     private int unsettledQuantity;
+
+    /** A new entry is PENDING: it moves no stock until the admin approves it (see WarehouseService). */
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 10)
+    private WarehouseEntryStatus status = WarehouseEntryStatus.PENDING;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "reviewed_by")
+    private User reviewedBy;
+
+    @Column(name = "reviewed_at")
+    private Instant reviewedAt;
 
     @Column(length = 500)
     private String note;

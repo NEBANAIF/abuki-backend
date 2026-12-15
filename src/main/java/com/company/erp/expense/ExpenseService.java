@@ -64,13 +64,19 @@ public class ExpenseService {
      */
     public Expense createForSale(Branch branch, Sale sale, User creator, ExpenseCategory category,
                                  BigDecimal amount, String description, PaymentMethod paymentMethod) {
+        return createForSale(branch, sale, creator, category, amount, description, paymentMethod, LocalDate.now());
+    }
+
+    /** Same, for a sale entered later than it happened: the cost is booked on the sale's real day. */
+    public Expense createForSale(Branch branch, Sale sale, User creator, ExpenseCategory category,
+                                 BigDecimal amount, String description, PaymentMethod paymentMethod, LocalDate date) {
         Expense expense = new Expense();
         expense.setBranch(branch);
         expense.setSale(sale);
         expense.setCategory(category);
         expense.setAmount(amount);
         expense.setDescription(description);
-        expense.setExpenseDate(LocalDate.now());
+        expense.setExpenseDate(date);
         expense.setPaymentMethod(paymentMethod);
         expense.setReference(sale.getSaleNumber());
         expense.setCreatedBy(creator);

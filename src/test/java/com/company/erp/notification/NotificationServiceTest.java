@@ -37,6 +37,7 @@ class NotificationServiceTest {
 
     @Mock private NotificationRepository notificationRepository;
     @Mock private NotificationReadRepository notificationReadRepository;
+    @Mock private NotificationRecipientRepository notificationRecipientRepository;
     @Mock private UserRepository userRepository;
     @Mock private BranchAccessService branchAccessService;
 
@@ -49,7 +50,7 @@ class NotificationServiceTest {
     @BeforeEach
     void setUp() {
         service = new NotificationService(notificationRepository, notificationReadRepository,
-                userRepository, branchAccessService);
+                notificationRecipientRepository, userRepository, branchAccessService);
 
         branch = new Branch();
         branch.setName("Bole Store");
@@ -67,6 +68,55 @@ class NotificationServiceTest {
         lenient().when(branchAccessService.resolveReadableBranchIds(BranchAccessService.BranchScope.ALL, null))
                 .thenReturn(List.of(branch.getId()));
         lenient().when(userRepository.findById(reviewer.getId())).thenReturn(Optional.of(reviewer));
+    }
+
+    @Test
+    void aNotificationForNamedUsersIsSavedWithItsRecipientsAndNeverWaitsForReview() {
+        UUID first = UUID.randomUUID();
+        UUID second = UUID.randomUUID();
+
+        service.recordForUsers(NotificationType.STOCK_CHANGE, "Transfer shipped", "TRF-1", branch, reviewer,
+                NotificationService.STOCK_TRANSFER, UUID.randomUUID(), List.of(first, second, first));
+
+        ArgumentCaptor<Notification> saved = ArgumentCaptor.forClass(Notification.class);
+        verify(notificationRepository).save(saved.capture());
+        assertThat(saved.getValue().getReviewStatus()).isEqualTo(ReviewStatus.APPROVED);
+        @SuppressWarnings("unchecked")
+        ArgumentCaptor<Iterable<NotificationRecipient>> recipients = ArgumentCaptor.forClass(Iterable.class);
+        verify(notificationRecipientRepository).saveAll(recipients.capture());
+        assertThat(recipients.getValue()).extracting(NotificationRecipient::getUserId)
+                .containsExactlyInAnyOrder(first, second);   // each person once
+    }
+
+    @Test
+    void nobodyToTellMeansNothingIsRecorded() {
+        service.recordForUsers(NotificationType.STOCK_CHANGE, "Transfer shipped", "TRF-1", branch, reviewer,
+                NotificationService.STOCK_TRANSFER, UUID.randomUUID(), List.of());
+
+        verifyNoInteractions(notificationRepository);
+        verifyNoInteractions(notificationRecipientRepository);
+    }
+
+    @Test
+    void aNotificationAddressedToOthersIsNotVisibleEvenInTheSameBranch() {
+        Notification n = pending(branch);
+        when(notificationRepository.findById(n.getId())).thenReturn(Optional.of(n));
+        when(notificationRecipientRepository.existsByNotificationId(n.getId())).thenReturn(true);
+        when(notificationRecipientRepository.existsByNotificationIdAndUserId(n.getId(), reviewer.getId())).thenReturn(false);
+
+        assertThatThrownBy(() -> service.markRead(n.getId())).isInstanceOf(ResourceNotFoundException.class);
+    }
+
+    @Test
+    void aRecipientSeesTheNotificationEvenFromAnotherBranch() {
+        Notification n = pending(otherBranch);   // the reviewer's visible branches do not include it
+        when(notificationRepository.findById(n.getId())).thenReturn(Optional.of(n));
+        when(notificationRecipientRepository.existsByNotificationId(n.getId())).thenReturn(true);
+        when(notificationRecipientRepository.existsByNotificationIdAndUserId(n.getId(), reviewer.getId())).thenReturn(true);
+
+        service.markRead(n.getId());
+
+        verify(notificationReadRepository).save(any());
     }
 
     @Test

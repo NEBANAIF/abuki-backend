@@ -36,7 +36,7 @@ public class ProductController {
     // Also the product picker (filter) on the Batches and Stock History pages.
     @GetMapping
     @PreAuthorize("hasAnyAuthority('PRODUCT_VIEW', 'INVENTORY_VIEW', 'BATCH_VIEW', 'STOCK_HISTORY_VIEW', "
-            + "'POS_ACCESS', 'PURCHASE_CREATE', 'TRANSFER_CREATE', 'BATCH_CREATE', 'STOCK_ADJUST')")
+            + "'POS_ACCESS', 'PURCHASE_CREATE', 'TRANSFER_REQUEST', 'TRANSFER_SHIP', 'BATCH_CREATE', 'STOCK_ADJUST')")
     public PageResponse<ProductResponse> search(
             @RequestParam(defaultValue = "true") boolean activeOnly,
             @RequestParam(required = false) String search,

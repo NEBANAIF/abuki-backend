@@ -31,4 +31,25 @@ public interface SaleItemRepository extends JpaRepository<SaleItem, UUID> {
                                                     @Param("status") SaleStatus status,
                                                     @Param("from") Instant from,
                                                     @Param("to") Instant to);
+
+    /** Per day and product sold, for the Revenue detail page: [day, productId, name, sku, quantity, lineTotal]. */
+    @Query(value = """
+            SELECT date_trunc('day', s.created_at) AS day, p.id, p.name, p.sku,
+                   SUM(i.quantity) AS quantity, SUM(i.line_total) AS amount
+            FROM sale_items i
+            JOIN sales s ON s.id = i.sale_id
+            JOIN products p ON p.id = i.product_id
+            WHERE s.branch_id IN (:branchIds) AND s.status = :status
+              AND s.created_at >= :from AND s.created_at <= :to
+            GROUP BY day, p.id, p.name, p.sku
+            ORDER BY day, p.name
+            """, nativeQuery = true)
+    List<Object[]> dailyProductSales(@Param("branchIds") List<UUID> branchIds,
+                                      @Param("status") String status,
+                                      @Param("from") Instant from,
+                                      @Param("to") Instant to);
+
+    /** [name, sku] of a product, for a refund on a product that did not sell in the period. */
+    @Query("SELECT p.name, p.sku FROM Product p WHERE p.id = :productId")
+    List<Object[]> findProductNameAndSku(@Param("productId") UUID productId);
 }

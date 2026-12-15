@@ -43,6 +43,7 @@ public class ProductImportRowService {
     private final UserRepository userRepository;
     private final BranchAccessService branchAccessService;
     private final StockMutationService stockMutationService;
+    private final com.company.erp.productbranch.ProductBranchAvailabilityService productBranchAvailabilityService;
 
     /**
      * One row = one product AT one branch. The first row for a SKU creates the product; a later
@@ -77,6 +78,8 @@ public class ProductImportRowService {
             product.setReorderLevel(row.reorderLevel() != null ? row.reorderLevel() : 0);
             product.setActive(true);
             product = productRepository.save(product);
+            // like every new product: ticked at the branches (Branch Products), so branch lists and POS offer it
+            productBranchAvailabilityService.seedForNewProduct(product.getId());
         }
 
         int quantity = row.initialStock() != null ? row.initialStock() : 0;

@@ -8,5 +8,7 @@ package com.company.erp.payment;
 public enum PaymentReferenceType {
     SALE,
     LOAN_PAYMENT,
-    SUPPLIER_PAYMENT
+    SUPPLIER_PAYMENT,
+    /** Money paid to (or received from) a customer settling a returned sale. */
+    CUSTOMER_REFUND
 }

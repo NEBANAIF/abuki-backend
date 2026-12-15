@@ -135,9 +135,18 @@ public class PosCheckoutService {
         List<com.company.erp.batch.BatchConsumption> take(Product product, int quantity);
     }
 
+    /**
+     * A live POS checkout. The cashier may give the day the sale really happened (a sale entered later);
+     * without one it is today's. A date in the future is refused.
+     */
     @Transactional
     public SaleResponse checkout(CheckoutRequest request) {
-        return checkout(request, SaleContext.live());
+        LocalDate today = LocalDate.now();
+        LocalDate day = request.saleDate() != null ? request.saleDate() : today;
+        if (day.isAfter(today)) {
+            throw new BusinessRuleViolationException("The sale date cannot be in the future");
+        }
+        return checkout(request, new SaleContext(null, day, true, null));
     }
 
     @Transactional
@@ -176,6 +185,7 @@ public class PosCheckoutService {
         sale.setBranch(branch);
         sale.setCustomer(customer);
         sale.setCreatedBy(cashier);
+        sale.setRemark(request.remark() == null || request.remark().isBlank() ? null : request.remark().trim());
         sale.setTotalAmount(BigDecimal.ZERO);
         sale.setDiscountAmount(BigDecimal.ZERO);
         sale.setPaidAmount(BigDecimal.ZERO);
@@ -186,7 +196,9 @@ public class PosCheckoutService {
         BigDecimal subtotal = BigDecimal.ZERO;
         BigDecimal totalCogs = BigDecimal.ZERO;
         // What is still owed to the shops the cashier bought from just now (seller name -> amount).
-        java.util.Map<String, BigDecimal> owedToSellers = new java.util.LinkedHashMap<>();
+        // What is still owed per neighbouring shop, with the products it is for (so a settlement can give them back).
+        record OwedToSeller(BigDecimal amount, java.util.List<com.company.erp.debt.DebtService.OutsideCreditLine> lines) { }
+        java.util.Map<String, OwedToSeller> owedToSellers = new java.util.LinkedHashMap<>();
 
         for (CheckoutItemRequest itemRequest : request.items()) {
             Product product = resolveProduct(itemRequest);
@@ -214,8 +226,30 @@ public class PosCheckoutService {
                         cashier, StockReferenceType.SALE, sale.getId());
                 BigDecimal cost = outside.unitCost().multiply(BigDecimal.valueOf(boughtOutside));
                 BigDecimal owedHere = outside.amountPaid() != null ? cost.subtract(outside.amountPaid()) : BigDecimal.ZERO;
+                // What is paid to the other shop right now is money out: register it on the Payments page and the ledger.
+                BigDecimal paidHere = cost.subtract(owedHere);
+                if (paidHere.signum() > 0) {
+                    Payment supplierPayment = new Payment();
+                    PaymentMethod supplierMethod = outside.paymentMethod() != null ? outside.paymentMethod() : PaymentMethod.CASH;
+                    supplierPayment.setMethod(supplierMethod);
+                    supplierPayment.setAmount(paidHere);
+                    supplierPayment.setDirection(com.company.erp.payment.PaymentDirection.OUT);
+                    supplierPayment.setBranch(branch);
+                    supplierPayment.setReferenceType(PaymentReferenceType.SUPPLIER_PAYMENT);
+                    supplierPayment.setReferenceId(sale.getId());
+                    bankResolver.attach(supplierPayment, supplierMethod, outside.bankId(), null, outside.accountReference());
+                    supplierPayment.setReceivedBy(cashier);
+                    paymentRepository.save(supplierPayment);
+                    financialTransactionService.record(branch, FinancialTransactionType.PAYMENT_OUT, paidHere,
+                            context.date(), FinancialReferenceType.SALE, sale.getId());
+                }
                 if (owedHere.signum() > 0) {
-                    owedToSellers.merge(sellerName != null ? sellerName : "", owedHere, BigDecimal::add);
+                    OwedToSeller owedSoFar = owedToSellers.computeIfAbsent(sellerName != null ? sellerName : "",
+                            k -> new OwedToSeller(BigDecimal.ZERO, new java.util.ArrayList<>()));
+                    owedSoFar.lines().add(new com.company.erp.debt.DebtService.OutsideCreditLine(
+                            product, boughtOutside, outside.unitCost()));
+                    owedToSellers.put(sellerName != null ? sellerName : "",
+                            new OwedToSeller(owedSoFar.amount().add(owedHere), owedSoFar.lines()));
                 }
             }
 
@@ -235,7 +269,8 @@ public class PosCheckoutService {
             saleItem.setQuantity(itemRequest.quantity());
             saleItem.setUnitPrice(unitPrice);
             saleItem.setLineTotal(lineTotal);
-            saleItem.setOutsideQuantity(boughtOutside);
+            // the note on the sale line counts the sold units that came from next door; any extra bought stays in stock
+            saleItem.setOutsideQuantity(Math.min(boughtOutside, itemRequest.quantity()));
             saleItem.setOutsideSeller(sellerName);
             sale.addItem(saleItem);
 
@@ -252,11 +287,10 @@ public class PosCheckoutService {
 
         // Money still owed for goods bought next door becomes a supplier credit under My Credits & Loans.
         for (var owed : owedToSellers.entrySet()) {
-            debtService.create(new com.company.erp.debt.dto.DebtRequest(
+            debtService.createForOutsideBuy(
                     owed.getKey().isEmpty() ? "Neighbouring shop" : owed.getKey(),
-                    com.company.erp.debt.DebtType.SUPPLIER_CREDIT,
                     "Bought outside for sale " + sale.getSaleNumber(),
-                    owed.getValue(), BigDecimal.ZERO, context.date(), null, null));
+                    owed.getValue().amount(), context.date(), owed.getValue().lines(), branch);
         }
 
         BigDecimal discount = request.discountAmount() != null ? request.discountAmount() : BigDecimal.ZERO;
@@ -269,6 +303,25 @@ public class PosCheckoutService {
             throw new BusinessRuleViolationException("Amount paid cannot exceed the sale total");
         }
         BigDecimal remaining = total.subtract(request.amountPaid());
+        if (request.isGiveOnCredit()) {
+            // Products leave on credit to a neighbouring store: nothing is paid now, the store and the expected
+            // repayment date are known, and everything else is settled later on the Loans page.
+            if (customer == null) {
+                throw new BusinessRuleViolationException("Choose the store that is taking the products");
+            }
+            if (request.amountPaid().signum() > 0) {
+                throw new BusinessRuleViolationException("Giving on credit takes no payment - settle it later on the Loans page");
+            }
+            if (request.loanDueDate() == null) {
+                throw new BusinessRuleViolationException("Enter the date the store is expected to repay");
+            }
+            if (request.loanDueDate().isBefore(LocalDate.now())) {
+                throw new BusinessRuleViolationException("The expected repayment date cannot be in the past");
+            }
+            if (request.items().stream().anyMatch(i -> i.outside() != null)) {
+                throw new BusinessRuleViolationException("Products bought next door cannot be given on credit in the same step");
+            }
+        }
         if (remaining.compareTo(BigDecimal.ZERO) > 0 && customer == null) {
             throw new BusinessRuleViolationException(
                     "A customer is required whenever a sale is not paid in full (credit/partial balance)");
@@ -297,7 +350,8 @@ public class PosCheckoutService {
         if (remaining.compareTo(BigDecimal.ZERO) > 0) {
             // customer == null was already rejected above whenever
             // remaining > 0, so this is always safe to call.
-            loanService.createFromSale(sale, request.loanDueDate());
+            loanService.createFromSale(sale, request.loanDueDate(),
+                    request.isGiveOnCredit() ? com.company.erp.loan.LoanKind.STORE_CREDIT : com.company.erp.loan.LoanKind.CREDIT_SALE);
         }
 
         LocalDate today = context.date();
@@ -313,7 +367,7 @@ public class PosCheckoutService {
         if (hasExpenses) {
             for (CheckoutExpenseRequest e : request.expenses()) {
                 expenseService.createForSale(branch, sale, cashier, e.category(), e.amount(), e.description().trim(),
-                        e.paymentMethod() != null ? e.paymentMethod() : PaymentMethod.CASH);
+                        e.paymentMethod() != null ? e.paymentMethod() : PaymentMethod.CASH, context.date());
             }
         }
 
@@ -366,15 +420,19 @@ public class PosCheckoutService {
         return outsideItemService.findOrCreate(item.outside().name());
     }
 
-    /** Validates an outside purchase and returns how many units were bought outside (never more than the line sells). */
+    /**
+     * Validates an outside purchase and returns how many units were bought outside. That may be MORE than the line sells
+     * (bought 10, sold 7): the extra units go into stock at what they cost and can be sold later; all of them are paid for
+     * (or owed) to the other shop.
+     */
     private int outsideQuantity(CheckoutItemRequest item) {
         OutsideBuyRequest outside = item.outside();
         if (outside.unitCost() == null) {
             throw new BusinessRuleViolationException("Enter what you paid for each unit");
         }
-        int bought = item.productId() == null || outside.quantity() == null ? item.quantity() : outside.quantity();
-        if (bought < 1 || bought > item.quantity()) {
-            throw new BusinessRuleViolationException("The quantity bought outside must be between 1 and the quantity sold");
+        int bought = outside.quantity() == null ? item.quantity() : outside.quantity();
+        if (bought < 1) {
+            throw new BusinessRuleViolationException("Enter how many units were bought next door");
         }
         BigDecimal cost = outside.unitCost().multiply(BigDecimal.valueOf(bought));
         if (outside.amountPaid() != null && outside.amountPaid().compareTo(cost) > 0) {

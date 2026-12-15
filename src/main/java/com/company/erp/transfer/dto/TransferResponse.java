@@ -1,6 +1,7 @@
 package com.company.erp.transfer.dto;
 
 import com.company.erp.transfer.StockTransfer;
+import com.company.erp.user.User;
 
 import java.time.Instant;
 import java.util.List;
@@ -15,26 +16,40 @@ public record TransferResponse(
         String destinationBranchName,
         String status,
         String requestedByName,
-        String approvedByName,
-        String receivedByName,
         Instant requestedAt,
-        Instant approvedAt,
-        Instant dispatchedAt,
+        String shippedByName,
+        Instant shippedAt,
+        String shipNote,
+        String receivedByName,
         Instant receivedAt,
+        String receiveNote,
+        String senderConfirmedByName,
+        Instant senderConfirmedAt,
+        String confirmNote,
+        String completedByName,
+        Instant completedAt,
+        String completeNote,
         String rejectionReason,
+        /** True once COMPLETED: nothing about this transfer can change any more. */
+        boolean locked,
         List<TransferItemResponse> items
 ) {
+    private static String name(User u) {
+        return u != null ? u.getName() : null;
+    }
+
     public static TransferResponse from(StockTransfer t) {
         return new TransferResponse(
                 t.getId(), t.getTransferNumber(),
                 t.getSourceBranch().getId(), t.getSourceBranch().getName(),
                 t.getDestinationBranch().getId(), t.getDestinationBranch().getName(),
                 t.getStatus().name(),
-                t.getRequestedBy().getName(),
-                t.getApprovedBy() != null ? t.getApprovedBy().getName() : null,
-                t.getReceivedBy() != null ? t.getReceivedBy().getName() : null,
-                t.getRequestedAt(), t.getApprovedAt(), t.getDispatchedAt(), t.getReceivedAt(),
-                t.getRejectionReason(),
+                name(t.getRequestedBy()), t.getRequestedAt(),
+                name(t.getShippedBy()), t.getShippedAt(), t.getShipNote(),
+                name(t.getReceivedBy()), t.getReceivedAt(), t.getReceiveNote(),
+                name(t.getSenderConfirmedBy()), t.getSenderConfirmedAt(), t.getConfirmNote(),
+                name(t.getCompletedBy()), t.getCompletedAt(), t.getCompleteNote(),
+                t.getRejectionReason(), t.isLocked(),
                 t.getItems().stream().map(TransferItemResponse::from).toList());
     }
 }

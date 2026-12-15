@@ -27,6 +27,13 @@ public record SaleItemResponse(
                 allocations.stream().map(SaleBatchAllocationResponse::withoutCost).toList(), outsideQuantity, outsideSeller);
     }
 
+    /** The same line with, per batch allocation, how many units customers have already returned. */
+    public SaleItemResponse withReturns(java.util.function.ToIntFunction<UUID> returnedByAllocation) {
+        return new SaleItemResponse(productId, productName, sku, quantity, unitPrice, lineTotal, cogs,
+                allocations.stream().map(a -> a.withReturned(returnedByAllocation.applyAsInt(a.id()))).toList(),
+                outsideQuantity, outsideSeller);
+    }
+
     public static SaleItemResponse from(SaleItem item) {
         BigDecimal cogs = item.getAllocations().stream()
                 .map(a -> a.getUnitCost().multiply(BigDecimal.valueOf(a.getQuantityAllocated())))

@@ -50,6 +50,7 @@ class WarehouseSettlementServiceTest {
         e.setBranch(mock(Branch.class));
         e.setQuantity(10);
         e.setUnsettledQuantity(unsettled);
+        e.setStatus(WarehouseEntryStatus.APPROVED);
         return e;
     }
 
@@ -72,6 +73,32 @@ class WarehouseSettlementServiceTest {
         assertThatThrownBy(() -> service.settle(id, sell(1)))
                 .isInstanceOf(BusinessRuleViolationException.class)
                 .hasMessageContaining("Only stock that was given out");
+        verifyNoInteractions(posCheckoutService);
+    }
+
+    @Test
+    void aPendingRequestCannotBeSettledSoNoStockOrSaleIsCreated() {
+        UUID id = UUID.randomUUID();
+        WarehouseEntry pending = entry(WarehouseEntryType.ISSUE, 0);
+        pending.setStatus(WarehouseEntryStatus.PENDING);
+        when(entryRepository.findById(id)).thenReturn(Optional.of(pending));
+
+        assertThatThrownBy(() -> service.settle(id, sell(1)))
+                .isInstanceOf(BusinessRuleViolationException.class)
+                .hasMessageContaining("must be approved");
+        verifyNoInteractions(posCheckoutService);
+    }
+
+    @Test
+    void aRejectedRequestCannotBeSettled() {
+        UUID id = UUID.randomUUID();
+        WarehouseEntry rejected = entry(WarehouseEntryType.ISSUE, 0);
+        rejected.setStatus(WarehouseEntryStatus.REJECTED);
+        when(entryRepository.findById(id)).thenReturn(Optional.of(rejected));
+
+        assertThatThrownBy(() -> service.settle(id, sell(1)))
+                .isInstanceOf(BusinessRuleViolationException.class)
+                .hasMessageContaining("rejected");
         verifyNoInteractions(posCheckoutService);
     }
 }

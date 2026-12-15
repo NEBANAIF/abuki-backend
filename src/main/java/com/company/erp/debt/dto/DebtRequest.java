@@ -10,6 +10,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /** Create or edit a debt. interestAmount is extra to repay on top of the principal (blank = 0). */
+/** branchId: the branch a credit entered by hand belongs to (optional); credits from purchases and returns take theirs automatically. */
 public record DebtRequest(
         @NotBlank @Size(max = 200) String lenderName,
         @NotNull DebtType debtType,
@@ -18,6 +19,7 @@ public record DebtRequest(
         @DecimalMin(value = "0.0") BigDecimal interestAmount,
         @NotNull LocalDate startDate,
         LocalDate dueDate,
-        @Size(max = 1000) String notes
+        @Size(max = 1000) String notes,
+        java.util.UUID branchId
 ) {
 }

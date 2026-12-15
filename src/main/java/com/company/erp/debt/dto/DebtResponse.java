@@ -29,15 +29,21 @@ public record DebtResponse(
         String purchaseOrderNumber,
         String createdByName,
         Instant createdAt,
-        List<DebtPaymentResponse> payments
+        List<DebtPaymentResponse> payments,
+        /** The products behind this credit (Buy & Sell); empty on list rows and for credits with no recorded products. */
+        List<DebtItemResponse> items,
+        /** The branch this credit belongs to (paying it defaults to it); null for an old credit entered without one. */
+        UUID branchId,
+        String branchName
 ) {
-    public static DebtResponse from(Debt d, List<DebtPaymentResponse> payments) {
+    public static DebtResponse from(Debt d, List<DebtPaymentResponse> payments, List<DebtItemResponse> items) {
         boolean overdue = (d.getStatus() == DebtStatus.OPEN || d.getStatus() == DebtStatus.PARTIALLY_PAID) && d.getDueDate() != null
                 && d.getDueDate().isBefore(LocalDate.now());
         return new DebtResponse(d.getId(), d.getLenderName(), d.getDebtType().name(), d.getDescription(),
                 d.getPrincipalAmount(), d.getInterestAmount(), d.getTotalAmount(), d.getPaidAmount(),
                 d.getRemainingAmount(), d.getStartDate(), d.getDueDate(), d.getStatus().name(), overdue,
                 d.getNotes(), d.getPurchaseOrder() != null ? d.getPurchaseOrder().getOrderNumber() : null,
-                d.getCreatedBy().getName(), d.getCreatedAt(), payments);
+                d.getCreatedBy().getName(), d.getCreatedAt(), payments, items,
+                d.getBranch() == null ? null : d.getBranch().getId(), d.getBranch() == null ? null : d.getBranch().getName());
     }
 }

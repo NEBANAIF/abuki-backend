@@ -32,6 +32,7 @@ import java.util.UUID;
 public class LoanController {
 
     private final LoanService loanService;
+    private final LoanSettlementService loanSettlementService;
 
     @GetMapping
     @PreAuthorize("hasAuthority('LOAN_VIEW')")
@@ -52,6 +53,27 @@ public class LoanController {
     @PreAuthorize("hasAuthority('LOAN_VIEW')")
     public LoanResponse get(@PathVariable UUID id) {
         return loanService.get(id);
+    }
+
+    /** The borrower gives back (some of) the products it took. */
+    @PostMapping("/{id}/returns")
+    @PreAuthorize("hasAuthority('SALES_CREATE')")
+    public LoanResponse settleByReturn(@PathVariable UUID id, @Valid @RequestBody com.company.erp.loan.dto.LoanReturnRequest request) {
+        return loanSettlementService.settleByReturn(id, request);
+    }
+
+    /** The borrower gives other products instead. */
+    @PostMapping("/{id}/exchanges")
+    @PreAuthorize("hasAuthority('SALES_CREATE')")
+    public LoanResponse settleByExchange(@PathVariable UUID id, @Valid @RequestBody com.company.erp.loan.dto.LoanExchangeRequest request) {
+        return loanSettlementService.settleByExchange(id, request);
+    }
+
+    /** The default value of receiving a product: what it last cost here, and how many are in stock. */
+    @GetMapping("/{id}/exchange-quote")
+    @PreAuthorize("hasAuthority('LOAN_VIEW')")
+    public com.company.erp.debt.dto.ExchangeQuoteResponse exchangeQuote(@PathVariable UUID id, @RequestParam UUID productId) {
+        return loanSettlementService.quote(id, productId);
     }
 
     @PostMapping("/{id}/payments")

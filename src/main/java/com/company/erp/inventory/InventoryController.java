@@ -75,7 +75,8 @@ public class InventoryController {
      * branch or scope, everyone else always collapses to their own branch.
      */
     @PatchMapping("/products/{productId}/cost")
-    @PreAuthorize("hasAuthority('STOCK_ADJUST')")
+    // Someone who cannot see costs cannot change them either (same rule as editing a batch's cost).
+    @PreAuthorize("hasAuthority('STOCK_ADJUST') and hasAuthority('VIEW_COSTS')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void correctCost(
             @PathVariable UUID productId,

@@ -59,6 +59,27 @@ public interface SaleRepository extends JpaRepository<Sale, UUID>, JpaSpecificat
                                       @Param("to") Instant to);
 
     /**
+     * One row per day for the Revenue detail page: [day, salesCount, sum of sale totals, sum of discounts].
+     * Same filters and day bucketing as dailyRevenueTrend, so the COMPLETED figures add up to the dashboard's Revenue;
+     * asked with CANCELLED it gives the voided sales.
+     */
+    @Query(value = """
+            SELECT date_trunc('day', s.created_at) AS day,
+                   COUNT(*) AS sales_count,
+                   COALESCE(SUM(s.total_amount), 0) AS sales_total,
+                   COALESCE(SUM(s.discount_amount), 0) AS discounts
+            FROM sales s
+            WHERE s.branch_id IN (:branchIds) AND s.status = :status
+              AND s.created_at >= :from AND s.created_at <= :to
+            GROUP BY day
+            ORDER BY day
+            """, nativeQuery = true)
+    List<Object[]> dailySalesSummary(@Param("branchIds") List<UUID> branchIds,
+                                      @Param("status") String status,
+                                      @Param("from") Instant from,
+                                      @Param("to") Instant to);
+
+    /**
      * Optional filters are only applied when supplied (Specification), so no
      * null is ever bound to the query - see SearchSpecs.
      */

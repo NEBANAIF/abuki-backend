@@ -22,7 +22,7 @@ import java.util.UUID;
 /**
  * A single payment against a transaction (spec section 16). Always
  * belongs to a branch and a specific referenced transaction - never
- * created standalone. bankName/accountReference apply only to BANK
+ * created standalone. direction says whether the money came in or went out. bankName/accountReference apply only to BANK
  * payments; left null for CASH.
  */
 @Getter
@@ -49,6 +49,11 @@ public class Payment extends BaseEntity {
 
     @Column(name = "reference_id", nullable = false)
     private UUID referenceId;
+
+    /** IN = received (sales, loan collections). OUT = paid out (supplier payments). */
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 3)
+    private PaymentDirection direction = PaymentDirection.IN;
 
     /** The registered bank a BANK payment went into; null for cash, credit and older typed-in payments. */
     @ManyToOne(fetch = FetchType.LAZY)

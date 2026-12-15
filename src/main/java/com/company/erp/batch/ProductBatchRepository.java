@@ -21,6 +21,9 @@ public interface ProductBatchRepository extends JpaRepository<ProductBatch, UUID
 
     boolean existsByBatchNumber(String batchNumber);
 
+    /** The most recent batch of a product at a branch (even if used up) - what it last cost. */
+    java.util.Optional<ProductBatch> findFirstByProductIdAndBranchIdOrderByReceivedDateDescCreatedAtDesc(UUID productId, UUID branchId);
+
     /**
      * FIFO order: oldest receivedDate first, then oldest createdAt as a
      * tiebreaker for same-day receipts. Only batches with stock left are

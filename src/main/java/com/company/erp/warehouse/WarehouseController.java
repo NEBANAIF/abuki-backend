@@ -2,6 +2,7 @@ package com.company.erp.warehouse;
 
 import com.company.erp.common.dto.PageResponse;
 import com.company.erp.security.BranchAccessService;
+import com.company.erp.warehouse.dto.ApproveWarehouseEntryRequest;
 import com.company.erp.warehouse.dto.SettleIssueRequest;
 import com.company.erp.warehouse.dto.SettleIssueResponse;
 import com.company.erp.warehouse.dto.WarehouseEntryResponse;
@@ -26,7 +27,7 @@ import java.util.UUID;
 
 /**
  * The warehouse operator records stock in and out (WAREHOUSE_LOG: quantities only, nothing priced); the admin settles
- * given-out stock into sales (WAREHOUSE_SETTLE).
+ * given-out stock into sales (WAREHOUSE_SETTLE). Nothing the operator records moves stock until the admin approves it.
  */
 @RestController
 @RequestMapping("/api/warehouse")
@@ -78,6 +79,21 @@ public class WarehouseController {
     @PreAuthorize("hasAnyAuthority('WAREHOUSE_LOG', 'WAREHOUSE_SETTLE')")
     public WarehouseEntryResponse entry(@PathVariable UUID id) {
         return warehouseService.getEntry(id);
+    }
+
+    /** The admin accepts a received / given-out request. A receipt adds its stock now, at the cost the admin gives; a give-out is then settled into sales. */
+    @PostMapping("/entries/{id}/approve")
+    @PreAuthorize("hasAuthority('WAREHOUSE_SETTLE')")
+    public WarehouseEntryResponse approve(@PathVariable UUID id,
+                                          @Valid @RequestBody(required = false) ApproveWarehouseEntryRequest request) {
+        return warehouseService.approve(id, request == null ? null : request.costPrice());
+    }
+
+    /** The admin discards a request: its stock never moves. */
+    @PostMapping("/entries/{id}/reject")
+    @PreAuthorize("hasAuthority('WAREHOUSE_SETTLE')")
+    public WarehouseEntryResponse reject(@PathVariable UUID id) {
+        return warehouseService.reject(id);
     }
 
     @PostMapping("/entries/{id}/settle")

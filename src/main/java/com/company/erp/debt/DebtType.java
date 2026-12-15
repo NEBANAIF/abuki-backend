@@ -5,5 +5,7 @@ public enum DebtType {
     BANK_LOAN,
     SUPPLIER_CREDIT,
     PERSONAL,
-    OTHER
+    OTHER,
+    /** An obligation to a customer: a returned sale not yet refunded / exchanged. Created only by a customer return. */
+    CUSTOMER_REFUND
 }

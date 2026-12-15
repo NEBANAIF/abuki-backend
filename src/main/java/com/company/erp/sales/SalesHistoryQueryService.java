@@ -19,6 +19,7 @@ public class SalesHistoryQueryService {
 
     private final SaleRepository saleRepository;
     private final BranchAccessService branchAccessService;
+    private final com.company.erp.returns.customer.CustomerReturnItemRepository customerReturnItemRepository;
 
     @Transactional(readOnly = true)
     public PageResponse<SaleSummaryResponse> search(BranchAccessService.BranchScope scope, UUID specificBranchId,
@@ -46,6 +47,7 @@ public class SalesHistoryQueryService {
         // Read access to this specific sale is gated by its branch, exactly
         // like every other branch-scoped read.
         branchAccessService.resolveReadableBranchId(sale.getBranch().getId());
-        return SaleResponse.from(sale);
+        // how many units of each batch line customers have already returned, so the detail can show it
+        return SaleResponse.from(sale).withReturns(customerReturnItemRepository::sumReturnedForAllocation);
     }
 }

@@ -224,6 +224,86 @@ class StockChangeServiceTest {
         assertThat(others.getStatus()).isEqualTo(StockChangeStatus.PENDING);
     }
 
+    // ------------------------------------------------------------------ a batch entered by someone who cannot see costs
+
+    private SubmitStockChangeRequest batchWithoutCost(BigDecimal sentCost) {
+        return new SubmitStockChangeRequest(StockChangeType.ADD_BATCH, product.getId(), branch.getId(), 20,
+                sentCost, null, LocalDate.of(2026, 9, 1), null, null, null, "Delivery");
+    }
+
+    @Test
+    void someoneWithoutCostAccessEntersABatchWithNoCostAndTheApproverIsToldItIsNeeded() {
+        when(contentAccess.can(Permission.VIEW_COSTS)).thenReturn(false);
+
+        // even a cost typed in by someone who cannot see costs is not kept
+        var held = service.submit(batchWithoutCost(new BigDecimal("999")));
+
+        assertThat(held.status()).isEqualTo("PENDING");
+        assertThat(held.costNeeded()).isTrue();
+        assertThat(captureSaved().getCostPrice()).isNull();
+        verifyNoInteractions(stockMutationService);   // still nothing moved
+    }
+
+    @Test
+    void someoneWithCostAccessStillHasToEnterTheCost() {
+        assertThatThrownBy(() -> service.submit(batchWithoutCost(null)))
+                .isInstanceOf(BusinessRuleViolationException.class).hasMessageContaining("cost");
+    }
+
+    @Test
+    void theApproverGivesTheCostWhileApprovingAndTheBatchIsCreatedAtThatCost() {
+        when(contentAccess.can(Permission.VIEW_COSTS)).thenReturn(false);
+        var held = service.submit(batchWithoutCost(null));
+        StockChangeRequest stored = captureSaved();
+        when(requestRepository.findById(held.id())).thenReturn(Optional.of(stored));
+        when(contentAccess.can(Permission.VIEW_COSTS)).thenReturn(true);   // the approver may see and set costs
+
+        var approved = service.approve(held.id(), new BigDecimal("42.50"));
+
+        assertThat(approved.status()).isEqualTo("APPROVED");
+        verify(stockMutationService).receiveStock(eq(product), eq(branch), eq(20), eq(new BigDecimal("42.50")),
+                eq(LocalDate.of(2026, 9, 1)), eq(StockMovementType.BATCH_ADDED), any(), eq(manager),
+                eq(StockReferenceType.MANUAL_ADJUSTMENT), eq(held.id()), isNull(), any());
+    }
+
+    @Test
+    void aBatchWithoutACostCannotBeApprovedUntilTheCostIsGiven() {
+        when(contentAccess.can(Permission.VIEW_COSTS)).thenReturn(false);
+        var held = service.submit(batchWithoutCost(null));
+        StockChangeRequest stored = captureSaved();
+        when(requestRepository.findById(held.id())).thenReturn(Optional.of(stored));
+        when(contentAccess.can(Permission.VIEW_COSTS)).thenReturn(true);
+
+        assertThatThrownBy(() -> service.approve(held.id()))
+                .isInstanceOf(BusinessRuleViolationException.class).hasMessageContaining("Enter the cost");
+        assertThat(stored.getStatus()).isEqualTo(StockChangeStatus.PENDING);
+        verifyNoInteractions(stockMutationService);
+    }
+
+    @Test
+    void anApproverWhoCannotSeeCostsCannotApproveABatchWithoutACost() {
+        when(contentAccess.can(Permission.VIEW_COSTS)).thenReturn(false);
+        var held = service.submit(batchWithoutCost(null));
+        StockChangeRequest stored = captureSaved();
+        when(requestRepository.findById(held.id())).thenReturn(Optional.of(stored));
+
+        assertThatThrownBy(() -> service.approve(held.id(), new BigDecimal("42.50")))
+                .isInstanceOf(BusinessRuleViolationException.class).hasMessageContaining("cost access");
+        verifyNoInteractions(stockMutationService);
+    }
+
+    @Test
+    void aCostGivenAtApprovalDoesNotOverrideACostThatWasAlreadyEntered() {
+        var held = service.submit(batchWithoutCost(new BigDecimal("12.50")));
+        StockChangeRequest stored = captureSaved();
+        when(requestRepository.findById(held.id())).thenReturn(Optional.of(stored));
+
+        service.approve(held.id(), new BigDecimal("99"));
+
+        verify(stockMutationService).receiveStock(eq(product), eq(branch), eq(20), eq(new BigDecimal("12.50")),
+                any(), any(), any(), any(), any(), any(), any(), any());
+    }
+
     private StockChangeRequest captureSaved() {
         org.mockito.ArgumentCaptor<StockChangeRequest> saved = org.mockito.ArgumentCaptor.forClass(StockChangeRequest.class);
         verify(requestRepository).save(saved.capture());

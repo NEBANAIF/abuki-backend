@@ -45,7 +45,7 @@ public class BranchController {
      * branches (not only the caller's own) but no branch details.
      */
     @GetMapping("/transfer-targets")
-    @PreAuthorize("hasAnyAuthority('TRANSFER_CREATE', 'TRANSFER_APPROVE', 'TRANSFER_RECEIVE')")
+    @PreAuthorize("hasAnyAuthority('TRANSFER_REQUEST', 'TRANSFER_SHIP', 'TRANSFER_RECEIVE', 'TRANSFER_CONFIRM', 'TRANSFER_ADMIN_APPROVE', 'TRANSFER_VIEW')")
     public List<BranchOptionResponse> transferTargets() {
         return branchService.listTransferBranches();
     }

@@ -19,12 +19,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * quantity is what was REQUESTED, fixed at creation. Which batches (and
- * therefore costs) actually fulfilled it is only known once the transfer
- * ships (status -> IN_TRANSIT) - that's recorded in `allocations`, empty
- * until then. This mirrors SaleItem/SaleBatchAllocation deliberately: a
- * transfer's source-side deduction is FIFO consumption exactly like a
- * sale, just issued to another branch instead of to a customer.
+ * quantity is what was REQUESTED, fixed at creation. shippedQuantity is what the sending branch shipped (and took out of
+ * its stock), receivedQuantity what the receiving branch counted (and added to its stock). discrepancyQuantity =
+ * shipped - received, kept for audit. Which batches (and costs) the shipment came from is in `allocations`, filled when it
+ * ships; this mirrors SaleItem/SaleBatchAllocation: the source-side deduction is FIFO consumption exactly like a sale.
  */
 @Getter
 @Setter
@@ -43,6 +41,18 @@ public class StockTransferItem extends BaseEntity {
 
     @Column(nullable = false)
     private Integer quantity;
+
+    /** What the sending branch shipped (0..quantity); null until it ships. */
+    @Column(name = "shipped_quantity")
+    private Integer shippedQuantity;
+
+    /** What the receiving branch counted (0..shipped); null until it receives. */
+    @Column(name = "received_quantity")
+    private Integer receivedQuantity;
+
+    /** shipped - received, recorded when the receiving branch counts; never changed afterwards. */
+    @Column(name = "discrepancy_quantity")
+    private Integer discrepancyQuantity;
 
     @OneToMany(mappedBy = "transferItem", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("id ASC")

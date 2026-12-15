@@ -70,6 +70,10 @@ public class Sale extends BaseEntity {
     @Column(nullable = false, length = 20)
     private SaleStatus status = SaleStatus.COMPLETED;
 
+    /** Optional note typed by the cashier at checkout. */
+    @Column(name = "remark", length = 500)
+    private String remark;
+
     /** Only ever set by SaleVoidService, alongside status -> CANCELLED. */
     @Column(name = "void_reason", length = 500)
     private String voidReason;

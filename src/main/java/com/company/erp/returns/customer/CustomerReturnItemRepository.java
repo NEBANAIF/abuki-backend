@@ -56,4 +56,24 @@ public interface CustomerReturnItemRepository extends JpaRepository<CustomerRetu
     BigDecimal sumReversedCogsForBranchesInRange(@Param("branchIds") List<UUID> branchIds,
                                                    @Param("from") Instant from,
                                                    @Param("to") Instant to);
+
+    /**
+     * Refunds per day and product, on the day the return was made (the same rule the P&L uses to net them off revenue):
+     * [day, productId, quantityReturned, refundAmount].
+     */
+    @Query(value = """
+            SELECT date_trunc('day', r.created_at) AS day, si.product_id,
+                   SUM(ri.quantity_returned) AS quantity, SUM(ri.refund_amount) AS refunded
+            FROM customer_return_items ri
+            JOIN customer_returns r ON r.id = ri.customer_return_id
+            JOIN sale_batch_allocations a ON a.id = ri.sale_batch_allocation_id
+            JOIN sale_items si ON si.id = a.sale_item_id
+            WHERE r.branch_id IN (:branchIds)
+              AND r.created_at >= :from AND r.created_at <= :to
+            GROUP BY day, si.product_id
+            ORDER BY day
+            """, nativeQuery = true)
+    List<Object[]> dailyProductRefunds(@Param("branchIds") List<UUID> branchIds,
+                                        @Param("from") Instant from,
+                                        @Param("to") Instant to);
 }

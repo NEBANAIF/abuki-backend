@@ -44,6 +44,7 @@ class ProductImportRowServiceTest {
     @Mock private UserRepository userRepository;
     @Mock private BranchAccessService branchAccessService;
     @Mock private StockMutationService stockMutationService;
+    @Mock private com.company.erp.productbranch.ProductBranchAvailabilityService productBranchAvailabilityService;
 
     private ProductImportRowService service;
     private Branch warehouseB;
@@ -52,7 +53,7 @@ class ProductImportRowServiceTest {
     @BeforeEach
     void setUp() {
         service = new ProductImportRowService(productRepository, branchRepository, userRepository,
-                branchAccessService, stockMutationService);
+                branchAccessService, stockMutationService, productBranchAvailabilityService);
 
         warehouseB = new Branch();
         warehouseB.setName("Warehouse B");
@@ -99,6 +100,17 @@ class ProductImportRowServiceTest {
 
         assertThat(message).startsWith("Product created with 100 pcs");
         verify(productRepository).save(any(Product.class));
+        // a new product is ticked at the branches (Branch Products), like one created by hand
+        verify(productBranchAvailabilityService).seedForNewProduct(any());
+    }
+
+    @Test
+    void aSecondRowForAnExistingProductDoesNotTickItAgain() {
+        when(productRepository.findBySkuIgnoreCase("PC-1")).thenReturn(Optional.of(cable));
+
+        service.importRow(row(cable.getName(), "PC-1", "Warehouse B", 40));
+
+        verify(productBranchAvailabilityService, never()).seedForNewProduct(any());
     }
 
     @Test

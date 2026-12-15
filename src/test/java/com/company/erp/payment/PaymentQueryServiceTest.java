@@ -41,7 +41,8 @@ class PaymentQueryServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new PaymentQueryService(paymentRepository, branchAccessService, saleRepository, loanRepository, contentAccess);
+        service = new PaymentQueryService(paymentRepository, branchAccessService, saleRepository, loanRepository,
+                org.mockito.Mockito.mock(com.company.erp.debt.DebtRepository.class), contentAccess);
 
         Branch branch = new Branch();
         branch.setName("Bole Store");

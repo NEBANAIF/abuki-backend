@@ -41,13 +41,20 @@ public class NotificationService {
     /** referenceType of the notification that announces a held manual stock change. */
     public static final String STOCK_CHANGE_REQUEST = "STOCK_CHANGE_REQUEST";
 
-    /** referenceType of a "warehouse gave out stock" notification: its referenceId is the warehouse entry to settle. */
+    /** referenceType of a "warehouse gave out stock" request: its referenceId is the warehouse entry to approve, then settle. */
     public static final String WAREHOUSE_ENTRY = "WAREHOUSE_ENTRY";
+
+    /** referenceType of a "warehouse received stock" request: its referenceId is the warehouse entry whose approval adds the stock. */
+    public static final String WAREHOUSE_RECEIVE = "WAREHOUSE_RECEIVE";
+
+    /** referenceType of a transfer notification: its referenceId is the transfer to open on the Transfers page. */
+    public static final String STOCK_TRANSFER = "STOCK_TRANSFER";
 
     private static final int MESSAGE_MAX = 500;
 
     private final NotificationRepository notificationRepository;
     private final NotificationReadRepository notificationReadRepository;
+    private final NotificationRecipientRepository notificationRecipientRepository;
     private final UserRepository userRepository;
     private final BranchAccessService branchAccessService;
 
@@ -76,6 +83,33 @@ public class NotificationService {
     }
 
     /**
+     * A notification for named people only (for example the users holding a transfer permission in a branch, plus the
+     * admins): only they see it, wherever they work. It is purely informational - born approved, so it never waits under
+     * "To review". Nobody to tell means nothing is recorded.
+     */
+    @Transactional
+    public void recordForUsers(NotificationType type, String title, String message, Branch branch, User actor,
+                               String referenceType, UUID referenceId, java.util.Collection<UUID> recipientUserIds) {
+        Set<UUID> recipients = new HashSet<>(recipientUserIds);
+        if (recipients.isEmpty()) {
+            return;
+        }
+        Notification n = new Notification();
+        n.setType(type);
+        n.setTitle(abbreviate(title, 150));
+        n.setMessage(abbreviate(message, MESSAGE_MAX));
+        n.setBranch(branch);
+        n.setActor(actor);
+        n.setReferenceType(referenceType);
+        n.setReferenceId(referenceId);
+        n.setReviewStatus(ReviewStatus.APPROVED);
+        n.setReviewedAt(Instant.now());
+        notificationRepository.save(n);
+        notificationRecipientRepository.saveAll(recipients.stream()
+                .map(userId -> new NotificationRecipient(n.getId(), userId)).toList());
+    }
+
+    /**
      * A change to a branch's stock: quantity is signed (+ stock in, - stock out). Skipped here: sales
      * and sale voids (reported as one sale notification each) and manual changes (reported when they
      * are entered, see StockChangeService).
@@ -96,6 +130,11 @@ public class NotificationService {
         if (movementType == StockMovementType.SALE || movementType == StockMovementType.SALE_VOID) {
             return;
         }
+        // Warehouse receipts and give-outs are announced when the operator records them, as a request waiting for the
+        // admin (see WarehouseService) - not a second time when the stock actually moves.
+        if (movementType == StockMovementType.WAREHOUSE_RECEIPT || movementType == StockMovementType.WAREHOUSE_ISSUE) {
+            return;
+        }
         // Manual changes (added batch, adjustment, damaged, lost) are announced when they are
         // entered, as a stock change waiting for approval - not a second time when they are applied.
         if (movementType == StockMovementType.BATCH_ADDED || movementType == StockMovementType.ADJUSTMENT
@@ -106,9 +145,7 @@ public class NotificationService {
         String message = product.getName() + ": " + (quantity > 0 ? "+" : "") + quantity + unit
                 + " at " + branch.getName()
                 + (reason == null || reason.isBlank() ? "" : " — " + reason.trim());
-        boolean linked = movementType == StockMovementType.WAREHOUSE_ISSUE;
-        record(NotificationType.STOCK_CHANGE, stockTitle(movementType), message, branch, actor,
-                linked ? referenceType : null, linked ? referenceId : null);
+        record(NotificationType.STOCK_CHANGE, stockTitle(movementType), message, branch, actor, null, null);
     }
 
     /** The give-out was fully settled into sales: its notification no longer needs anybody's review. */
@@ -119,6 +156,19 @@ public class NotificationService {
                 n.setReviewStatus(ReviewStatus.APPROVED);
                 n.setReviewedBy(by);
                 n.setReviewedAt(Instant.now());
+            }
+        }
+    }
+
+    /** A warehouse request (receipt or give-out) was approved or rejected: mirror that on its notification. */
+    @Transactional
+    public void resolveWarehouseEntry(UUID entryId, ReviewStatus status, User reviewer) {
+        for (String type : List.of(WAREHOUSE_RECEIVE, WAREHOUSE_ENTRY)) {
+            for (Notification n : notificationRepository.findByReferenceTypeAndReferenceId(type, entryId)) {
+                n.setReviewStatus(status);
+                n.setReviewedBy(reviewer);
+                n.setReviewedAt(Instant.now());
+                ensureRead(n.getId(), reviewer.getId());
             }
         }
     }
@@ -146,7 +196,7 @@ public class NotificationService {
             return PageResponse.of(Page.empty(pageable));
         }
         Page<Notification> page = tab == NotificationTab.TO_REVIEW
-                ? notificationRepository.findToReview(branchIds, pageable)
+                ? notificationRepository.findToReview(branchIds, userId, pageable)
                 : notificationRepository.findUnread(branchIds, userId, pageable);
 
         Set<UUID> readIds = new HashSet<>();
@@ -165,7 +215,7 @@ public class NotificationService {
         }
         return new NotificationCountsResponse(
                 notificationRepository.countUnread(branchIds, currentUserId()),
-                notificationRepository.countToReview(branchIds));
+                notificationRepository.countToReview(branchIds, currentUserId()));
     }
 
     // ------------------------------------------------------------------ read state
@@ -227,6 +277,11 @@ public class NotificationService {
             throw new BusinessRuleViolationException(
                     "This stock change is approved or rejected from the Batches page");
         }
+        // Same for a warehouse request: approving it is what adds the stock (receipt) or opens the settle step (give-out).
+        if (WAREHOUSE_RECEIVE.equals(n.getReferenceType()) || WAREHOUSE_ENTRY.equals(n.getReferenceType())) {
+            throw new BusinessRuleViolationException(
+                    "This warehouse request is approved or rejected through the warehouse, not the plain feed");
+        }
     }
 
     /** The held stock change was approved or rejected: mirror that on its notification. */
@@ -265,7 +320,12 @@ public class NotificationService {
     private Notification findVisible(UUID id) {
         Notification n = notificationRepository.findById(id)
                 .orElseThrow(() -> ResourceNotFoundException.of("Notification", id));
-        if (!visibleBranchIds().contains(n.getBranch().getId())) {
+        // A notification with recipients is for them alone (wherever they work); one without is for the whole branch.
+        boolean addressed = notificationRecipientRepository.existsByNotificationId(n.getId());
+        boolean visible = addressed
+                ? notificationRecipientRepository.existsByNotificationIdAndUserId(n.getId(), currentUserId())
+                : visibleBranchIds().contains(n.getBranch().getId());
+        if (!visible) {
             throw ResourceNotFoundException.of("Notification", id);
         }
         return n;

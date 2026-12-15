@@ -43,7 +43,8 @@ class SalesHistoryQueryServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new SalesHistoryQueryService(saleRepository, branchAccessService);
+        service = new SalesHistoryQueryService(saleRepository, branchAccessService,
+                org.mockito.Mockito.mock(com.company.erp.returns.customer.CustomerReturnItemRepository.class));
 
         mainWarehouseId = UUID.randomUUID();
         Branch mainWarehouse = new Branch();

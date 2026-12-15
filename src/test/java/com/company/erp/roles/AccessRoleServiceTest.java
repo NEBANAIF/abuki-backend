@@ -72,6 +72,44 @@ class AccessRoleServiceTest {
     }
 
     @Test
+    void aCustomRoleCreatedAtTheWrongKindOfBranchCanBeMovedToWarehouseWhileNobodyUsesIt() {
+        actingAs(Role.SUPER_ADMIN);
+        AccessRole role = storedRole("Warehouse stuff", Role.STORE_STAFF, false, "WAREHOUSE_LOG");
+        when(accessRoleRepository.findById(role.getId())).thenReturn(java.util.Optional.of(role));
+        when(userRepository.countByAccessRoleId(role.getId())).thenReturn(0L);
+
+        var response = service.update(role.getId(), request("Warehouse stuff", "WAREHOUSE", false, "WAREHOUSE_LOG"));
+
+        assertThat(response.baseRole()).isEqualTo("WAREHOUSE_STAFF");
+        assertThat(response.branchType()).isEqualTo("WAREHOUSE");
+    }
+
+    @Test
+    void aRoleThatPeopleAlreadyHaveCannotBeMovedToTheOtherKindOfBranch() {
+        actingAs(Role.SUPER_ADMIN);
+        AccessRole role = storedRole("Warehouse stuff", Role.STORE_STAFF, false, "WAREHOUSE_LOG");
+        when(accessRoleRepository.findById(role.getId())).thenReturn(java.util.Optional.of(role));
+        when(userRepository.countByAccessRoleId(role.getId())).thenReturn(2L);
+
+        assertThatThrownBy(() -> service.update(role.getId(), request("Warehouse stuff", "WAREHOUSE", false, "WAREHOUSE_LOG")))
+                .isInstanceOf(BusinessRuleViolationException.class).hasMessageContaining("2 user");
+        assertThat(role.getBaseRole()).isEqualTo(Role.STORE_STAFF);
+    }
+
+    @Test
+    void savingARoleWithoutChangingItsKindLeavesAManagerRoleAManager() {
+        actingAs(Role.SUPER_ADMIN);
+        AccessRole role = storedRole("Shop lead", Role.STORE_MANAGER, false, "POS_ACCESS");
+        when(accessRoleRepository.findById(role.getId())).thenReturn(java.util.Optional.of(role));
+        when(userRepository.countByAccessRoleId(role.getId())).thenReturn(1L);
+
+        // the form re-sends the kind it already has, and may not re-send the manager tick
+        service.update(role.getId(), request("Shop lead", "STORE", false, "POS_ACCESS"));
+
+        assertThat(role.getBaseRole()).isEqualTo(Role.STORE_MANAGER);
+    }
+
+    @Test
     void aNewRoleGetsTheChosenKindAndExactlyTheChosenPermissions() {
         actingAs(Role.SUPER_ADMIN);
         when(accessRoleRepository.existsByNameIgnoreCase("Cashier")).thenReturn(false);

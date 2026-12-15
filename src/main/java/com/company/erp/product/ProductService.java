@@ -64,8 +64,22 @@ public class ProductService {
             }
         }
 
-        var page = productRepository.search(activeOnly, blankToNull(search), idFilter, pageable)
-                .map(p -> ProductResponse.from(p, available.getOrDefault(p.getId(), 0)));
+        // Items bought next door that are not registered products are normally hidden. While units of one are still on the
+        // shelf (left after a return, or bought in a larger lot than was sold) it is listed and sellable like any other
+        // product, so that stock can be found - and it hides again once none is left. Only the unfiltered list is widened.
+        Set<UUID> outsideInStock = activeOnly && stockStatus == null
+                ? productRepository.findByOutsideItemTrue().stream().map(Product::getId)
+                        .filter(id -> available.getOrDefault(id, 0) > 0).collect(java.util.stream.Collectors.toSet())
+                : Set.of();
+        if (!outsideInStock.isEmpty() && idFilter != null) {
+            idFilter = new java.util.HashSet<>(idFilter);
+            idFilter.addAll(outsideInStock);
+        }
+
+        var found = outsideInStock.isEmpty()
+                ? productRepository.search(activeOnly, blankToNull(search), idFilter, pageable)
+                : productRepository.search(activeOnly, blankToNull(search), idFilter, outsideInStock, pageable);
+        var page = found.map(p -> ProductResponse.from(p, available.getOrDefault(p.getId(), 0)));
         return PageResponse.of(page);
     }
 

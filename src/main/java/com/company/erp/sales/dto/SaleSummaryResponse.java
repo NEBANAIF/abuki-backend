@@ -17,13 +17,14 @@ public record SaleSummaryResponse(
         BigDecimal remainingAmount,
         String paymentStatus,
         String status,
-        Instant createdAt
+        Instant createdAt,
+        String remark
 ) {
     public static SaleSummaryResponse from(Sale sale) {
         return new SaleSummaryResponse(
                 sale.getId(), sale.getSaleNumber(), sale.getBranch().getName(),
                 sale.getCustomer() != null ? sale.getCustomer().getName() : null,
                 sale.getTotalAmount(), sale.getPaidAmount(), sale.getRemainingAmount(),
-                sale.getPaymentStatus().name(), sale.getStatus().name(), sale.getCreatedAt());
+                sale.getPaymentStatus().name(), sale.getStatus().name(), sale.getCreatedAt(), sale.getRemark());
     }
 }

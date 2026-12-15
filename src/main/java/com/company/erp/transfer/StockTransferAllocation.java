@@ -16,7 +16,7 @@ import java.math.BigDecimal;
 
 /**
  * "N units of this transfer item came out of sourceBatch at cost Y" -
- * written once, at the moment the transfer moves to IN_TRANSIT (i.e. once
+ * written once, at the moment the transfer is SHIPPED (i.e. once
  * FIFO consumption at the source branch actually happens). This is what
  * lets StockTransferService.receive() create a destination batch per line
  * at the EXACT preserved cost (spec section 19: "If 50 units are

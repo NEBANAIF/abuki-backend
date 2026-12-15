@@ -90,6 +90,21 @@ public class AccessRoleService {
             role.setName(name);
             role.setDescription(blankToNull(request.description()));
         }
+        // Where a custom role works (a store or a warehouse) can be corrected - but only while nobody is in the role, since
+        // people already placed in a branch of the other kind would no longer fit. Whether it can manage a branch stays as is.
+        if (!role.isSystemRole() && request.branchType() != null && !request.branchType().isBlank()) {
+            boolean warehouse = role.getBaseRole() == Role.WAREHOUSE_MANAGER || role.getBaseRole() == Role.WAREHOUSE_STAFF;
+            String currentType = warehouse ? "WAREHOUSE" : "STORE";
+            if (!currentType.equalsIgnoreCase(request.branchType().trim())) {
+                long users = userRepository.countByAccessRoleId(id);
+                if (users > 0) {
+                    throw new BusinessRuleViolationException("This role is assigned to " + users
+                            + " user(s). Move them to another role before changing where it works.");
+                }
+                boolean manager = role.getBaseRole() == Role.STORE_MANAGER || role.getBaseRole() == Role.WAREHOUSE_MANAGER;
+                role.setBaseRole(baseRoleFor(request.branchType(), manager));
+            }
+        }
         role.setPermissions(validatedPermissions(request.permissions()));
 
         return AccessRoleResponse.from(role, userRepository.countByAccessRoleId(id));

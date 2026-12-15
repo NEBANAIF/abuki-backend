@@ -27,6 +27,7 @@ public record SaleResponse(
         String paymentStatus,
         String status,
         String voidReason,
+        String remark,
         BigDecimal cogs,
         BigDecimal grossProfit,
         String createdByName,
@@ -36,9 +37,17 @@ public record SaleResponse(
     /** The same sale with cost of goods, profit and per-batch costs left out (roles without VIEW_PROFIT). */
     public SaleResponse withoutProfit() {
         return new SaleResponse(id, saleNumber, branchId, branchName, customerId, customerName,
-                totalAmount, discountAmount, paidAmount, remainingAmount, paymentStatus, status, voidReason,
+                totalAmount, discountAmount, paidAmount, remainingAmount, paymentStatus, status, voidReason, remark,
                 null, null, createdByName, createdAt,
                 items.stream().map(SaleItemResponse::withoutCost).toList());
+    }
+
+    /** The same sale with, per batch allocation, how many units customers have already returned. */
+    public SaleResponse withReturns(java.util.function.ToIntFunction<UUID> returnedByAllocation) {
+        return new SaleResponse(id, saleNumber, branchId, branchName, customerId, customerName,
+                totalAmount, discountAmount, paidAmount, remainingAmount, paymentStatus, status, voidReason, remark,
+                cogs, grossProfit, createdByName, createdAt,
+                items.stream().map(i -> i.withReturns(returnedByAllocation)).toList());
     }
 
     public static SaleResponse from(Sale sale) {
@@ -51,7 +60,7 @@ public record SaleResponse(
                 sale.getCustomer() != null ? sale.getCustomer().getId() : null,
                 sale.getCustomer() != null ? sale.getCustomer().getName() : null,
                 sale.getTotalAmount(), sale.getDiscountAmount(), sale.getPaidAmount(), sale.getRemainingAmount(),
-                sale.getPaymentStatus().name(), sale.getStatus().name(), sale.getVoidReason(), cogs, grossProfit,
+                sale.getPaymentStatus().name(), sale.getStatus().name(), sale.getVoidReason(), sale.getRemark(), cogs, grossProfit,
                 sale.getCreatedBy().getName(), sale.getCreatedAt(), items);
     }
 }

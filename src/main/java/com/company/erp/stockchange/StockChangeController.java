@@ -1,6 +1,7 @@
 package com.company.erp.stockchange;
 
 import com.company.erp.common.dto.PageResponse;
+import com.company.erp.stockchange.dto.ApproveStockChangeRequest;
 import com.company.erp.stockchange.dto.RejectStockChangeRequest;
 import com.company.erp.stockchange.dto.StockChangeResponse;
 import com.company.erp.stockchange.dto.SubmitStockChangeRequest;
@@ -24,7 +25,7 @@ import java.util.UUID;
  * Manual stock changes held for approval. Entering one needs BATCH_CREATE (add a batch) or
  * STOCK_ADJUST (remove stock) - which of the two is checked in the service, since it depends on
  * the type in the body. Approving needs STOCK_APPROVE. Discarding needs STOCK_APPROVE or being
- * the person who entered it.
+ * the person who entered it. A batch entered by someone who cannot see costs has none: the approver gives it when approving.
  */
 @RestController
 @RequestMapping("/api/stock-changes")
@@ -50,8 +51,9 @@ public class StockChangeController {
 
     @PostMapping("/{id}/approve")
     @PreAuthorize("hasAuthority('STOCK_APPROVE')")
-    public StockChangeResponse approve(@PathVariable UUID id) {
-        return stockChangeService.approve(id);
+    public StockChangeResponse approve(@PathVariable UUID id,
+                                       @Valid @RequestBody(required = false) ApproveStockChangeRequest request) {
+        return stockChangeService.approve(id, request == null ? null : request.costPrice());
     }
 
     @PostMapping("/{id}/reject")

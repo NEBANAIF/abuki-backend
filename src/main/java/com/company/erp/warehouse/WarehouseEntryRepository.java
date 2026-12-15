@@ -32,6 +32,7 @@ public interface WarehouseEntryRepository extends JpaRepository<WarehouseEntry, 
             }
             if (open != null) {
                 p.add(cb.equal(root.get("entryType"), WarehouseEntryType.ISSUE));
+                p.add(cb.equal(root.get("status"), WarehouseEntryStatus.APPROVED));   // pending / rejected are neither to settle nor settled
                 p.add(open ? cb.greaterThan(root.<Integer>get("unsettledQuantity"), 0)
                         : cb.equal(root.<Integer>get("unsettledQuantity"), 0));
             }

@@ -34,7 +34,9 @@ public record StockChangeResponse(
         Instant reviewedAt,
         String reviewNote,
         /** Entered by the signed-in user (they may discard it even without approval rights). */
-        boolean mine
+        boolean mine,
+        /** A batch waiting for approval that was entered without a cost: the approver must give it. */
+        boolean costNeeded
 ) {
     public static StockChangeResponse from(StockChangeRequest r, boolean showCost, boolean mine) {
         return new StockChangeResponse(
@@ -52,6 +54,9 @@ public record StockChangeResponse(
                 r.getNote(),
                 r.getRequestedBy().getName(), r.getCreatedAt(),
                 r.getReviewedBy() != null ? r.getReviewedBy().getName() : null,
-                r.getReviewedAt(), r.getReviewNote(), mine);
+                r.getReviewedAt(), r.getReviewNote(), mine,
+                r.getChangeType() == com.company.erp.stockchange.StockChangeType.ADD_BATCH
+                        && r.getStatus() == com.company.erp.stockchange.StockChangeStatus.PENDING
+                        && r.getCostPrice() == null);
     }
 }

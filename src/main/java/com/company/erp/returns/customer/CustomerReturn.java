@@ -65,6 +65,15 @@ public class CustomerReturn extends BaseEntity {
     @Column(name = "refund_amount", nullable = false, precision = 14, scale = 2)
     private BigDecimal refundAmount;
 
+    /** How the customer is made whole: money back, the same product again, or a different product. */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "settlement_type", nullable = false, length = 20)
+    private CustomerReturnSettlementType settlementType = CustomerReturnSettlementType.MONEY_REFUND;
+
+    /** When the cashier expects to refund / exchange what was not settled at once. */
+    @Column(name = "expected_date")
+    private java.time.LocalDate expectedDate;
+
     @OneToMany(mappedBy = "customerReturn", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("id ASC")
     private List<CustomerReturnItem> items = new ArrayList<>();

@@ -1,6 +1,7 @@
 package com.company.erp.warehouse.dto;
 
 import com.company.erp.warehouse.WarehouseEntry;
+import com.company.erp.warehouse.WarehouseEntryType;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -24,9 +25,12 @@ public record WarehouseEntryResponse(
         Instant createdAt
 ) {
     public static WarehouseEntryResponse from(WarehouseEntry e) {
-        String status = switch (e.getEntryType()) {
-            case RECEIVE -> "RECEIVED";
-            case ISSUE -> e.getUnsettledQuantity() > 0 ? "OPEN" : "SETTLED";
+        // PENDING / REJECTED apply to both kinds; once approved a receipt is RECEIVED and a give-out is OPEN or SETTLED.
+        String status = switch (e.getStatus()) {
+            case PENDING -> "PENDING";
+            case REJECTED -> "REJECTED";
+            case APPROVED -> e.getEntryType() == WarehouseEntryType.RECEIVE ? "RECEIVED"
+                    : e.getUnsettledQuantity() > 0 ? "OPEN" : "SETTLED";
         };
         return new WarehouseEntryResponse(
                 e.getId(), e.getEntryType().name(),

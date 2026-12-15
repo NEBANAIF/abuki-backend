@@ -19,6 +19,9 @@ public interface UserRepository extends JpaRepository<User, UUID>, JpaSpecificat
 
     Optional<User> findByEmailIgnoreCase(String email);
 
+    /** Everyone who can currently sign in - the pool notifications to "users with a permission" are drawn from. */
+    java.util.List<User> findByActiveTrue();
+
     boolean existsByEmailIgnoreCase(String email);
 
     /**

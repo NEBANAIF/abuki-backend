@@ -46,6 +46,7 @@ public class BranchService {
     private final SaleBatchAllocationRepository saleBatchAllocationRepository;
     private final PurchaseOrderRepository purchaseOrderRepository;
     private final ExpenseRepository expenseRepository;
+    private final com.company.erp.debt.DebtPaymentRepository debtPaymentRepository;
 
 
     /**
@@ -219,7 +220,10 @@ public class BranchService {
                 branchIds, SaleStatus.COMPLETED, epoch, now);
 
         long totalPurchasesCount = purchaseOrderRepository.countByBranchId(branchId);
-        BigDecimal totalExpenses = expenseRepository.sumForBranchesInRange(branchIds, earliestDate, today);
+        // Gain / loss on goods given to suppliers to settle credits (see FinanceReportService) - zero unless valued off cost.
+        BigDecimal exchangeGain = debtPaymentRepository.sumExchangeGainForBranchesInRange(branchIds, earliestDate, today);
+        BigDecimal totalExpenses = expenseRepository.sumForBranchesInRange(branchIds, earliestDate, today)
+                .subtract(exchangeGain == null ? BigDecimal.ZERO : exchangeGain);
 
         BigDecimal grossProfit = totalRevenue.subtract(cogs);
 

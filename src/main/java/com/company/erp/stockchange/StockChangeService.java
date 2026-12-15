@@ -32,6 +32,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
@@ -108,10 +109,16 @@ public class StockChangeService {
         if (editing) {
             submitEdit(change, product, branch, request);
         } else if (adding) {
-            if (request.costPrice() == null) {
-                throw new BusinessRuleViolationException("Enter what one unit cost");
+            // Someone who cannot see costs does not enter one: the batch is held without a cost and the approver
+            // (who can see costs) gives it while approving. Everyone else must say what one unit cost.
+            if (contentAccess.can(Permission.VIEW_COSTS)) {
+                if (request.costPrice() == null) {
+                    throw new BusinessRuleViolationException("Enter what one unit cost");
+                }
+                change.setCostPrice(request.costPrice());
+            } else {
+                change.setCostPrice(null);
             }
-            change.setCostPrice(request.costPrice());
             change.setReceivedDate(request.receivedDate() != null ? request.receivedDate() : LocalDate.now());
             change.setExpiryDate(request.expiryDate());
         } else {
@@ -169,6 +176,15 @@ public class StockChangeService {
 
     @Transactional
     public StockChangeResponse approve(UUID id) {
+        return approve(id, null);
+    }
+
+    /**
+     * costPrice is only used for a batch that was entered without a cost: the approver gives it here, and must be someone
+     * who may see and set costs. A batch that already has a cost is approved as entered.
+     */
+    @Transactional
+    public StockChangeResponse approve(UUID id, BigDecimal costPrice) {
         StockChangeRequest change = findPending(id);
         UserPrincipal caller = branchAccessService.currentUser();
         User approver = userRepository.findById(caller.getUserId()).orElseThrow();
@@ -177,6 +193,20 @@ public class StockChangeService {
         Branch branch = change.getBranch();
         // The stock history records who ENTERED it; the reason records who approved it.
         User enteredBy = change.getRequestedBy();
+
+        if (change.getChangeType() == StockChangeType.ADD_BATCH && change.getCostPrice() == null) {
+            if (!contentAccess.can(Permission.VIEW_COSTS)) {
+                throw new BusinessRuleViolationException(
+                        "This batch has no cost yet - someone with cost access must approve it and enter the cost");
+            }
+            if (costPrice == null) {
+                throw new BusinessRuleViolationException("Enter the cost per unit to approve this batch");
+            }
+            if (costPrice.signum() < 0) {
+                throw new BusinessRuleViolationException("The cost cannot be negative");
+            }
+            change.setCostPrice(costPrice);
+        }
 
         if (change.getChangeType() == StockChangeType.EDIT_BATCH) {
             applyEdit(change);

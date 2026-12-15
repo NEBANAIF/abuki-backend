@@ -3,6 +3,7 @@ com\company\erp\batch\FifoConsumptionServiceTest.class
 com\company\erp\inventory\ProductCostsResponseTest.class
 com\company\erp\inventory\ProductCostServiceTest.class
 com\company\erp\bank\BankResolverTest.class
+com\company\erp\loan\LoanSettlementServiceTest.class
 com\company\erp\returns\supplier\SupplierReturnServiceTest.class
 com\company\erp\user\UserServiceTest.class
 com\company\erp\purchase\ShipmentCalculatorTest.class
@@ -28,12 +29,14 @@ com\company\erp\notification\NotificationServiceTest.class
 com\company\erp\productbranch\ProductBranchAvailabilityServiceTest.class
 com\company\erp\security\BranchAccessServiceTest.class
 com\company\erp\pos\OutsideItemServiceTest.class
+com\company\erp\warehouse\WarehouseServiceTest.class
 com\company\erp\roles\AccessRoleServiceTest.class
 com\company\erp\inventory\StockMutationServiceTest.class
 com\company\erp\inventory\ProductStockServiceTest.class
 com\company\erp\inventory\StockStatusTest.class
 com\company\erp\sales\SalesHistoryQueryServiceTest.class
 com\company\erp\report\ReportServiceTest.class
+com\company\erp\debt\DebtServiceTest.class
 com\company\erp\product\ProductServiceTest.class
 com\company\erp\dashboard\DashboardContentFilterTest.class
 com\company\erp\inventory\BatchEntryServiceTest.class

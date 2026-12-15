@@ -21,6 +21,15 @@ public interface StockTransferRepository extends JpaRepository<StockTransfer, UU
     boolean existsByTransferNumber(String transferNumber);
 
     /**
+     * The transfer, locked for the rest of the transaction. Every step that changes a transfer (ship, receive, confirm,
+     * complete) reads it this way, so two people pressing the same button at once cannot both pass the status check -
+     * which is what prevents a duplicate stock deduction, a duplicate receipt or a repeated approval.
+     */
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @org.springframework.data.jpa.repository.Query("SELECT t FROM StockTransfer t WHERE t.id = :id")
+    java.util.Optional<StockTransfer> findByIdForUpdate(@org.springframework.data.repository.query.Param("id") UUID id);
+
+    /**
      * A transfer is visible to a caller if EITHER the source or the
      * destination branch is in their accessible branch set - unlike a
      * single-branch document (a Sale, an Expense), a transfer legitimately
