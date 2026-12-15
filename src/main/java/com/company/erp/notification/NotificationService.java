@@ -47,12 +47,11 @@ public class NotificationService {
     /** referenceType of a "warehouse received stock" request: its referenceId is the warehouse entry whose approval adds the stock. */
     public static final String WAREHOUSE_RECEIVE = "WAREHOUSE_RECEIVE";
 
-<<<<<<< HEAD
+
     /** referenceType of a transfer notification: its referenceId is the transfer to open on the Transfers page. */
     public static final String STOCK_TRANSFER = "STOCK_TRANSFER";
 
-=======
->>>>>>> 57981317f2c2d762c546c234ee295b73e5c272aa
+
     private static final int MESSAGE_MAX = 500;
 
     private final NotificationRepository notificationRepository;

@@ -31,12 +31,9 @@ import java.util.UUID;
  * - giveOnCredit: products given to a neighbouring store without payment ("Borrow / Give on Credit"). Needs the store as
  *   customerId, the expected repayment date as loanDueDate and amountPaid 0. It opens a STORE_CREDIT loan; the
  *   store's repayment, returns and exchanges are all settled later on the Loans page.
-<<<<<<< HEAD
  * - saleDate (optional): the day the sale really happened, for sales entered later than they were made. Omitted = today.
  *   It can be today or earlier, never in the future.
  * - remark (optional): a short free-text note kept with the sale.
-=======
->>>>>>> 57981317f2c2d762c546c234ee295b73e5c272aa
  * - loanDueDate only matters when a loan gets created (remainingAmount > 0);
  *   if omitted, the loan defaults to a 30-day due date. Ignored entirely
  *   when the sale is paid in full.
@@ -53,24 +50,16 @@ public record CheckoutRequest(
         LocalDate loanDueDate,
         UUID bankId,
         @Valid List<CheckoutExpenseRequest> expenses,
-<<<<<<< HEAD
         Boolean giveOnCredit,
         LocalDate saleDate,
         @Size(max = 500) String remark
-=======
-        Boolean giveOnCredit
->>>>>>> 57981317f2c2d762c546c234ee295b73e5c272aa
 ) {
     /** Keeps the older 10-argument form (no sale expenses) working. */
     public CheckoutRequest(UUID branchId, UUID customerId, List<CheckoutItemRequest> items, BigDecimal discountAmount,
                            PaymentMethod paymentMethod, BigDecimal amountPaid, String bankName,
                            String accountReference, LocalDate loanDueDate, UUID bankId) {
         this(branchId, customerId, items, discountAmount, paymentMethod, amountPaid, bankName,
-<<<<<<< HEAD
                 accountReference, loanDueDate, bankId, null, null, null, null);
-=======
-                accountReference, loanDueDate, bankId, null, null);
->>>>>>> 57981317f2c2d762c546c234ee295b73e5c272aa
     }
 
     /** The form with sale expenses but no "give on credit". */
@@ -79,7 +68,6 @@ public record CheckoutRequest(
                            String accountReference, LocalDate loanDueDate, UUID bankId,
                            List<CheckoutExpenseRequest> expenses) {
         this(branchId, customerId, items, discountAmount, paymentMethod, amountPaid, bankName,
-<<<<<<< HEAD
                 accountReference, loanDueDate, bankId, expenses, null, null, null);
     }
 
@@ -90,9 +78,6 @@ public record CheckoutRequest(
                            List<CheckoutExpenseRequest> expenses, Boolean giveOnCredit) {
         this(branchId, customerId, items, discountAmount, paymentMethod, amountPaid, bankName,
                 accountReference, loanDueDate, bankId, expenses, giveOnCredit, null, null);
-=======
-                accountReference, loanDueDate, bankId, expenses, null);
->>>>>>> 57981317f2c2d762c546c234ee295b73e5c272aa
     }
 
     public boolean isGiveOnCredit() {

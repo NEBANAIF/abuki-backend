@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 com\company\erp\transfer\dto\ReceiveTransferRequest$Item.class
-=======
->>>>>>> 57981317f2c2d762c546c234ee295b73e5c272aa
 com\company\erp\loan\LoanKind.class
 com\company\erp\purchase\dto\UpdateShipmentRequest.class
 com\company\erp\debt\DebtPaymentItemRepository.class
@@ -62,10 +59,7 @@ com\company\erp\supplier\SupplierRepository.class
 com\company\erp\warehouse\WarehouseEntryType.class
 com\company\erp\inventory\Inventory.class
 com\company\erp\loan\dto\LoanReturnRequest$Item.class
-<<<<<<< HEAD
 com\company\erp\dashboard\RevenueBreakdownService$Tally.class
-=======
->>>>>>> 57981317f2c2d762c546c234ee295b73e5c272aa
 com\company\erp\roles\AccessRoleService.class
 com\company\erp\pos\OutsideItemService.class
 com\company\erp\notification\NotificationRecipient.class
@@ -158,10 +152,7 @@ com\company\erp\debt\dto\ExchangeSettlementRequest.class
 com\company\erp\report\ReportService.class
 com\company\erp\loan\LoanSettlement.class
 com\company\erp\pos\dto\CheckoutRequest.class
-<<<<<<< HEAD
 com\company\erp\dashboard\RevenueBreakdownService.class
-=======
->>>>>>> 57981317f2c2d762c546c234ee295b73e5c272aa
 com\company\erp\returns\customer\dto\CreateCustomerReturnRequest$ExchangeLine.class
 com\company\erp\purchase\dto\CreatePurchaseOrderItemRequest.class
 com\company\erp\loan\dto\LoanSettlementResponse.class
@@ -222,10 +213,7 @@ com\company\erp\purchase\PurchaseOrderRepository.class
 com\company\erp\sales\importer\dto\SalesImportSale.class
 com\company\erp\settings\SettingsController.class
 com\company\erp\stockchange\dto\ApproveStockChangeRequest.class
-<<<<<<< HEAD
 com\company\erp\transfer\dto\TransferReportResponse$Line.class
-=======
->>>>>>> 57981317f2c2d762c546c234ee295b73e5c272aa
 com\company\erp\batch\BatchQueryService.class
 com\company\erp\branch\Branch.class
 com\company\erp\settings\ThemeSettingsValidator$1.class
@@ -423,10 +411,7 @@ com\company\erp\notification\NotificationReadRepository.class
 com\company\erp\productbranch\ProductBranchAvailability.class
 com\company\erp\common\dto\PageResponse.class
 com\company\erp\finance\dto\BranchPnLResponse.class
-<<<<<<< HEAD
 com\company\erp\transfer\dto\CountTransferRequest$Item.class
-=======
->>>>>>> 57981317f2c2d762c546c234ee295b73e5c272aa
 com\company\erp\loan\LoanSettlementType.class
 com\company\erp\inventory\dto\InventoryResponse.class
 com\company\erp\productbranch\ProductBranchAvailabilityRepository.class
