@@ -90,4 +90,11 @@ public interface LoanRepository extends JpaRepository<Loan, UUID>, JpaSpecificat
 
     @Query("SELECT COALESCE(SUM(l.remainingAmount), 0) FROM Loan l WHERE l.customer.id = :customerId")
     BigDecimal sumOutstandingForCustomer(@Param("customerId") UUID customerId);
+
+    /** The same two figures, for the loans of these branches only (what a branch user may see of a customer's debt). */
+    @Query("SELECT COALESCE(SUM(l.originalAmount), 0) FROM Loan l WHERE l.customer.id = :customerId AND l.branch.id IN :branchIds")
+    BigDecimal sumOriginalForCustomerInBranches(@Param("customerId") UUID customerId, @Param("branchIds") java.util.Collection<UUID> branchIds);
+
+    @Query("SELECT COALESCE(SUM(l.remainingAmount), 0) FROM Loan l WHERE l.customer.id = :customerId AND l.branch.id IN :branchIds")
+    BigDecimal sumOutstandingForCustomerInBranches(@Param("customerId") UUID customerId, @Param("branchIds") java.util.Collection<UUID> branchIds);
 }

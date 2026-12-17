@@ -18,6 +18,7 @@ public class CustomerService {
 
     private final CustomerRepository customerRepository;
     private final LoanRepository loanRepository;
+    private final com.company.erp.security.BranchAccessService branchAccessService;
 
     @Transactional(readOnly = true)
     public List<CustomerResponse> search(String search, boolean activeOnly) {
@@ -55,8 +56,19 @@ public class CustomerService {
     @Transactional(readOnly = true)
     public CustomerBalanceResponse getBalance(UUID id) {
         findOrThrow(id);
-        var totalBorrowed = loanRepository.sumOriginalForCustomer(id);
-        var outstanding = loanRepository.sumOutstandingForCustomer(id);
+        // customers are shared by every branch, but what they owe is not: a branch sees only the loans of its own branch,
+        // the Super Admin sees the total across all branches
+        var user = branchAccessService.currentUser();
+        java.math.BigDecimal totalBorrowed;
+        java.math.BigDecimal outstanding;
+        if (user.isSuperAdmin() || user.getBranchId() == null) {
+            totalBorrowed = loanRepository.sumOriginalForCustomer(id);
+            outstanding = loanRepository.sumOutstandingForCustomer(id);
+        } else {
+            var mine = java.util.List.of(user.getBranchId());
+            totalBorrowed = loanRepository.sumOriginalForCustomerInBranches(id, mine);
+            outstanding = loanRepository.sumOutstandingForCustomerInBranches(id, mine);
+        }
         return CustomerBalanceResponse.of(id, totalBorrowed, outstanding);
     }
 

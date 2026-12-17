@@ -22,7 +22,8 @@ import java.time.LocalDate;
 
 /**
  * A credit balance owed by a Customer, created from exactly one Sale (spec
- * section 15 / ERD). Only ever created by {@code LoanService.createFromSale},
+ * section 15 / ERD) - or, for kind DEBT_EXCESS, from the settlement of a credit (no sale). Created by
+ * {@code LoanService.createFromSale} (or createFromDebtExcess),
  * called from {@code PosCheckoutService} in the same transaction as the sale
  * itself, whenever that sale's remainingAmount > 0 - never created any other
  * way, so every Loan traces back to a real unpaid balance on a real sale.
@@ -40,9 +41,17 @@ public class Loan extends BaseEntity {
     @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "sale_id", nullable = false)
+    /** The sale this loan came from; empty only for DEBT_EXCESS loans (see sourceDebtId). */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "sale_id")
     private Sale sale;
+
+    /** For DEBT_EXCESS: the credit whose settlement left the lender owing the difference. */
+    @Column(name = "source_debt_id")
+    private java.util.UUID sourceDebtId;
+
+    @Column(length = 400)
+    private String note;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "branch_id", nullable = false)
@@ -65,7 +74,7 @@ public class Loan extends BaseEntity {
     @Column(name = "due_date", nullable = false)
     private LocalDate dueDate;
 
-    /** CREDIT_SALE (a sale not paid in full) or STORE_CREDIT (products given to a neighbouring store on credit). */
+    /** CREDIT_SALE (a sale not paid in full), STORE_CREDIT (products given to a neighbouring store) or DEBT_EXCESS. */
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private LoanKind kind = LoanKind.CREDIT_SALE;

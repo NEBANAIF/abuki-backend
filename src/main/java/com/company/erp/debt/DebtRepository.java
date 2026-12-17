@@ -22,13 +22,18 @@ public interface DebtRepository extends JpaRepository<Debt, UUID>, JpaSpecificat
     java.util.Optional<Debt> findByCustomerReturnId(UUID customerReturnId);
 
     /**
+     * branchIds null = no restriction (the Super Admin looking at everything, business-wide loans included).
      * outstandingOnly hides fully paid debts. overdueOnly keeps unpaid debts whose due date has passed
      * (OVERDUE is never stored - see DebtStatus). search matches the lender name or description.
      */
-    default Page<Debt> search(DebtType type, DebtStatus status, boolean outstandingOnly, boolean overdueOnly,
-                              String search, Pageable pageable) {
+    default Page<Debt> search(java.util.Collection<UUID> branchIds, DebtType type, DebtStatus status, boolean outstandingOnly,
+                              boolean overdueOnly, String search, Pageable pageable) {
         Specification<Debt> spec = (root, query, cb) -> {
             List<Predicate> p = new ArrayList<>();
+            if (branchIds != null) {
+                // only credits of these branches; a credit with no branch (a business-wide loan) belongs to none of them
+                p.add(root.join("branch", jakarta.persistence.criteria.JoinType.LEFT).get("id").in(branchIds));
+            }
             if (type != null) {
                 p.add(cb.equal(root.get("debtType"), type));
             }
@@ -52,5 +57,14 @@ public interface DebtRepository extends JpaRepository<Debt, UUID>, JpaSpecificat
             return cb.and(p.toArray(new Predicate[0]));
         };
         return findAll(spec, pageable);
+    }
+
+    /** Every credit of these branches (null = every credit there is, including business-wide ones with no branch). */
+    default List<Debt> findVisible(java.util.Collection<UUID> branchIds) {
+        if (branchIds == null) {
+            return findAll();
+        }
+        return findAll((root, query, cb) ->
+                root.join("branch", jakarta.persistence.criteria.JoinType.LEFT).get("id").in(branchIds));
     }
 }

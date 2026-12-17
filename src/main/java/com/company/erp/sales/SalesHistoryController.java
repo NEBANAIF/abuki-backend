@@ -39,6 +39,7 @@ public class SalesHistoryController {
     private final SalesHistoryQueryService salesHistoryQueryService;
     private final ContentAccess contentAccess;
     private final SaleVoidService saleVoidService;
+    private final SaleDateService saleDateService;
 
     @GetMapping
     @PreAuthorize("hasAuthority('SALES_VIEW')")
@@ -61,6 +62,29 @@ public class SalesHistoryController {
     public SaleResponse get(@PathVariable UUID id) {
         SaleResponse sale = salesHistoryQueryService.get(id);
         return contentAccess.can(Permission.VIEW_PROFIT) ? sale : sale.withoutProfit();
+    }
+
+    /** An admin accepts the past date of a sale that was entered by someone without approval rights. */
+    @PostMapping("/{id}/approve-date")
+    @PreAuthorize("hasAuthority('SALE_DATE_APPROVE')")
+    public SaleResponse approveDate(@PathVariable UUID id) {
+        saleDateService.approve(id);
+        return get(id);
+    }
+
+    /** ...or refuses it: the sale is voided, with the reason on record. */
+    @PostMapping("/{id}/reject-date")
+    @PreAuthorize("hasAuthority('SALE_DATE_APPROVE')")
+    public SaleResponse rejectDate(@PathVariable UUID id, @Valid @RequestBody VoidSaleRequest request) {
+        saleDateService.reject(id, request.reason());
+        return get(id);
+    }
+
+    @org.springframework.web.bind.annotation.PatchMapping("/{id}/date")
+    @PreAuthorize("hasAuthority('SALE_EDIT_DATE')")
+    public SaleResponse changeDate(@PathVariable UUID id, @Valid @RequestBody com.company.erp.sales.dto.ChangeSaleDateRequest request) {
+        saleDateService.changeDate(id, request.date());
+        return get(id);
     }
 
     @PostMapping("/{id}/void")

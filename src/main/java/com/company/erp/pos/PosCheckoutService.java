@@ -27,6 +27,7 @@ import com.company.erp.pos.dto.CheckoutRequest;
 import com.company.erp.pos.dto.OutsideBuyRequest;
 import com.company.erp.product.Product;
 import com.company.erp.product.ProductRepository;
+import com.company.erp.sales.DateApproval;
 import com.company.erp.sales.PaymentStatus;
 import com.company.erp.sales.Sale;
 import com.company.erp.sales.SaleBatchAllocation;
@@ -111,7 +112,12 @@ public class PosCheckoutService {
      * An imported sale carries its own invoice number and its real (past) date, and is not announced
      * one notification per row.
      */
-    public record SaleContext(String saleNumber, LocalDate date, boolean announce, StockSource stockSource) {
+    public record SaleContext(String saleNumber, LocalDate date, boolean announce, StockSource stockSource,
+                              boolean pastDated) {
+        public SaleContext(String saleNumber, LocalDate date, boolean announce, StockSource stockSource) {
+            this(saleNumber, date, announce, stockSource, false);
+        }
+
         public static SaleContext live() {
             return new SaleContext(null, LocalDate.now(), true, null);
         }
@@ -146,7 +152,14 @@ public class PosCheckoutService {
         if (day.isAfter(today)) {
             throw new BusinessRuleViolationException("The sale date cannot be in the future");
         }
-        return checkout(request, new SaleContext(null, day, true, null));
+        boolean past = day.isBefore(today);
+        if (past) {
+            var caller = branchAccessService.currentUser();
+            if (!caller.hasPermission(Permission.SALE_BACKDATE) && !caller.hasPermission(Permission.SALE_DATE_APPROVE)) {
+                throw new ForbiddenException("Your role is not allowed to enter a sale with a past date");
+            }
+        }
+        return checkout(request, new SaleContext(null, day, true, null, past));
     }
 
     @Transactional
@@ -185,6 +198,11 @@ public class PosCheckoutService {
         sale.setBranch(branch);
         sale.setCustomer(customer);
         sale.setCreatedBy(cashier);
+        sale.setRecordedAt(Instant.now());
+        if (context.pastDated()) {
+            // someone who may approve past dates approves their own; everyone else waits for an admin
+            sale.setDateApproval(caller.hasPermission(Permission.SALE_DATE_APPROVE) ? DateApproval.APPROVED : DateApproval.PENDING);
+        }
         sale.setRemark(request.remark() == null || request.remark().isBlank() ? null : request.remark().trim());
         sale.setTotalAmount(BigDecimal.ZERO);
         sale.setDiscountAmount(BigDecimal.ZERO);
@@ -375,6 +393,17 @@ public class PosCheckoutService {
             backdate(sale, today);
         }
         if (!context.announce()) {
+            return SaleResponse.from(sale);
+        }
+
+        if (sale.getDateApproval() == DateApproval.PENDING) {
+            // told to whoever reviews: this sale is dated in the past and needs approving (a normal sale notice would be
+            // born approved and nobody would look at it)
+            notificationService.record(NotificationType.SALE_BACKDATED, "Past-dated sale needs approval",
+                    sale.getSaleNumber() + " · dated " + today + " · entered today by " + cashier.getName()
+                            + " · total " + total.setScale(2, java.math.RoundingMode.HALF_UP).toPlainString()
+                            + " at " + branch.getName(),
+                    branch, cashier, "SALE", sale.getId());
             return SaleResponse.from(sale);
         }
 

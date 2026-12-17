@@ -29,7 +29,9 @@ public record LoanResponse(
         /** What the sale gave out, with units already returned - to pick what comes back. */
         List<LoanItemResponse> items,
         /** Settlements made with products (money payments are under payments). */
-        List<LoanSettlementResponse> settlements
+        List<LoanSettlementResponse> settlements,
+        /** Why a sale-less loan exists (kind DEBT_EXCESS); empty for loans that come from a sale. */
+        String note
 ) {
     public static LoanResponse from(Loan loan, List<PaymentResponse> payments) {
         return from(loan, payments, List.of(), List.of());
@@ -39,11 +41,12 @@ public record LoanResponse(
                                     List<LoanSettlementResponse> settlements) {
         return new LoanResponse(
                 loan.getId(), loan.getCustomer().getId(), loan.getCustomer().getName(),
-                loan.getSale().getId(), loan.getSale().getSaleNumber(),
+                loan.getSale() != null ? loan.getSale().getId() : null,
+                loan.getSale() != null ? loan.getSale().getSaleNumber() : null,
                 loan.getBranch().getId(), loan.getBranch().getName(),
                 loan.getOriginalAmount(), loan.getPaidAmount(), loan.getRemainingAmount(),
                 effectiveStatus(loan).name(), loan.getDueDate(), loan.getCreatedAt(), payments,
-                loan.getKind().name(), items, settlements);
+                loan.getKind().name(), items, settlements, loan.getNote());
     }
 
     /**

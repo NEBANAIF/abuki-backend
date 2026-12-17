@@ -93,6 +93,32 @@ public class LoanService {
     }
 
     /**
+     * The lender (or customer) was given products worth more than the credit it settled and has not paid the
+     * difference back: it owes us {@code amount}. No sale is behind it, so none is created - and no revenue: the goods
+     * already left stock as part of the settlement, this is only the balance still to collect.
+     */
+    @Transactional
+    public Loan createFromDebtExcess(com.company.erp.customer.Customer customer, com.company.erp.branch.Branch branch,
+                                     BigDecimal amount, UUID sourceDebtId, String note) {
+        if (amount == null || amount.signum() <= 0) {
+            throw new BusinessRuleViolationException("There is nothing to carry over as a loan");
+        }
+        Loan loan = new Loan();
+        loan.setCustomer(customer);
+        loan.setSale(null);
+        loan.setSourceDebtId(sourceDebtId);
+        loan.setNote(note);
+        loan.setBranch(branch);
+        loan.setOriginalAmount(amount);
+        loan.setPaidAmount(BigDecimal.ZERO);
+        loan.setRemainingAmount(amount);
+        loan.setStatus(LoanStatus.OPEN);
+        loan.setKind(LoanKind.DEBT_EXCESS);
+        loan.setDueDate(LocalDate.now().plusDays(DEFAULT_DUE_DAYS));
+        return loanRepository.save(loan);
+    }
+
+    /**
      * Records a payment against an existing loan: creates a Payment row
      * (reference type LOAN_PAYMENT, referencing the loan's own id, never
      * the frontend's say-so on which branch it belongs to) and updates the
@@ -110,7 +136,7 @@ public class LoanService {
         branchAccessService.assertCanWriteToBranch(loan.getBranch().getId());
 
         if (loan.getStatus() == LoanStatus.PAID) {
-            throw new BusinessRuleViolationException("Loan for sale " + loan.getSale().getSaleNumber() +
+            throw new BusinessRuleViolationException((loan.getSale() != null ? "Loan for sale " + loan.getSale().getSaleNumber() : "This loan") +
                     " is already fully paid");
         }
         if (request.amount().compareTo(loan.getRemainingAmount()) > 0) {
@@ -168,7 +194,7 @@ public class LoanService {
 
     /** The loan with everything the Loans page needs: money payments, product settlements, and what can still come back. */
     private LoanResponse detail(Loan loan) {
-        List<LoanItemResponse> items = loan.getSale().getItems().stream()
+        List<LoanItemResponse> items = loan.getSale() == null ? List.<LoanItemResponse>of() : loan.getSale().getItems().stream()
                 .flatMap(item -> item.getAllocations().stream().map(a -> new LoanItemResponse(
                         a.getId(), item.getProduct().getId(), item.getProduct().getName(), item.getProduct().getUnit(),
                         a.getBatch().getBatchNumber(), a.getQuantityAllocated(),

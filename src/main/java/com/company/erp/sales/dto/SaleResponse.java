@@ -28,6 +28,8 @@ public record SaleResponse(
         String status,
         String voidReason,
         String remark,
+        String dateApproval,
+        java.time.Instant recordedAt,
         BigDecimal cogs,
         BigDecimal grossProfit,
         String createdByName,
@@ -38,7 +40,7 @@ public record SaleResponse(
     public SaleResponse withoutProfit() {
         return new SaleResponse(id, saleNumber, branchId, branchName, customerId, customerName,
                 totalAmount, discountAmount, paidAmount, remainingAmount, paymentStatus, status, voidReason, remark,
-                null, null, createdByName, createdAt,
+                dateApproval, recordedAt, null, null, createdByName, createdAt,
                 items.stream().map(SaleItemResponse::withoutCost).toList());
     }
 
@@ -46,7 +48,7 @@ public record SaleResponse(
     public SaleResponse withReturns(java.util.function.ToIntFunction<UUID> returnedByAllocation) {
         return new SaleResponse(id, saleNumber, branchId, branchName, customerId, customerName,
                 totalAmount, discountAmount, paidAmount, remainingAmount, paymentStatus, status, voidReason, remark,
-                cogs, grossProfit, createdByName, createdAt,
+                dateApproval, recordedAt, cogs, grossProfit, createdByName, createdAt,
                 items.stream().map(i -> i.withReturns(returnedByAllocation)).toList());
     }
 
@@ -60,7 +62,8 @@ public record SaleResponse(
                 sale.getCustomer() != null ? sale.getCustomer().getId() : null,
                 sale.getCustomer() != null ? sale.getCustomer().getName() : null,
                 sale.getTotalAmount(), sale.getDiscountAmount(), sale.getPaidAmount(), sale.getRemainingAmount(),
-                sale.getPaymentStatus().name(), sale.getStatus().name(), sale.getVoidReason(), sale.getRemark(), cogs, grossProfit,
+                sale.getPaymentStatus().name(), sale.getStatus().name(), sale.getVoidReason(), sale.getRemark(),
+                sale.getDateApproval() != null ? sale.getDateApproval().name() : null, sale.getRecordedAt(), cogs, grossProfit,
                 sale.getCreatedBy().getName(), sale.getCreatedAt(), items);
     }
 }

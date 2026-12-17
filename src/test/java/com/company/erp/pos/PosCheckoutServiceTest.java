@@ -366,4 +366,16 @@ class PosCheckoutServiceTest {
                 .hasMessageContaining("future");
         verify(paymentRepository, org.mockito.Mockito.never()).save(any());
     }
+
+    @Test
+    void aRoleWithoutThePastDatePermissionCannotEnterASaleWithAPastDate() {
+        lenient().when(branchAccessService.currentUser()).thenReturn(limitedCashier());
+        var request = new CheckoutRequest(
+                branchId, null, List.of(new CheckoutItemRequest(productId, 20, BigDecimal.valueOf(150), null)),
+                null, PaymentMethod.CASH, BigDecimal.valueOf(3000), null, null, null, null,
+                null, null, java.time.LocalDate.now().minusDays(3), null);
+
+        assertThatThrownBy(() -> service.checkout(request)).isInstanceOf(ForbiddenException.class);
+        verify(paymentRepository, org.mockito.Mockito.never()).save(any());
+    }
 }

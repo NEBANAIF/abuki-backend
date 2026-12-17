@@ -17,13 +17,15 @@ public record LoanSummaryResponse(
         BigDecimal paidAmount,
         BigDecimal remainingAmount,
         String status,
-        LocalDate dueDate
+        LocalDate dueDate,
+        String kind,
+        String note
 ) {
     public static LoanSummaryResponse from(Loan loan) {
         LoanStatus effective = LoanResponse.effectiveStatus(loan);
         return new LoanSummaryResponse(
-                loan.getId(), loan.getCustomer().getName(), loan.getSale().getSaleNumber(),
+                loan.getId(), loan.getCustomer().getName(), loan.getSale() != null ? loan.getSale().getSaleNumber() : null,
                 loan.getBranch().getName(), loan.getOriginalAmount(), loan.getPaidAmount(),
-                loan.getRemainingAmount(), effective.name(), loan.getDueDate());
+                loan.getRemainingAmount(), effective.name(), loan.getDueDate(), loan.getKind().name(), loan.getNote());
     }
 }

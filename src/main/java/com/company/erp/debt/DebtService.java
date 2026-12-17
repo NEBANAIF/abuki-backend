@@ -78,14 +78,18 @@ public class DebtService {
     private final PaymentRepository moneyPaymentRepository;
     private final BankResolver bankResolver;
     private final FinancialTransactionService financialTransactionService;
+    /** Where the difference goes when goods given to settle a credit were worth more than was owed and was not paid back. */
+    private final com.company.erp.loan.LoanService loanService;
+    private final com.company.erp.customer.CustomerRepository customerRepository;
 
     @jakarta.persistence.PersistenceContext
     private jakarta.persistence.EntityManager entityManager;
 
     @Transactional(readOnly = true)
-    public PageResponse<DebtResponse> search(DebtType type, DebtStatus status, boolean outstandingOnly,
+    public PageResponse<DebtResponse> search(BranchAccessService.BranchScope scope, UUID branchId, DebtType type,
+                                             DebtStatus status, boolean outstandingOnly,
                                              boolean overdueOnly, String search, Pageable pageable) {
-        return PageResponse.of(debtRepository.search(type, status, outstandingOnly, overdueOnly, search, pageable)
+        return PageResponse.of(debtRepository.search(visibleBranchIds(scope, branchId), type, status, outstandingOnly, overdueOnly, search, pageable)
                 .map(d -> DebtResponse.from(d, List.of(), List.of())));
     }
 
@@ -95,11 +99,11 @@ public class DebtService {
     }
 
     @Transactional(readOnly = true)
-    public DebtSummaryResponse summary() {
+    public DebtSummaryResponse summary(BranchAccessService.BranchScope scope, UUID branchId) {
         LocalDate today = LocalDate.now();
         BigDecimal borrowed = BigDecimal.ZERO, paid = BigDecimal.ZERO, remaining = BigDecimal.ZERO, overdueRemaining = BigDecimal.ZERO;
         long open = 0, overdue = 0;
-        for (Debt d : debtRepository.findAll()) {
+        for (Debt d : debtRepository.findVisible(visibleBranchIds(scope, branchId))) {
             if (d.getStatus() == DebtStatus.CANCELLED) {
                 continue;
             }
@@ -338,7 +342,11 @@ public class DebtService {
                     + " but only " + remaining.toPlainString() + " is still owed");
         }
         BigDecimal applied = goodsValue.min(remaining);                 // credited to the debt
-        BigDecimal cashReceived = goodsValue.subtract(applied);         // worth more than owed: the supplier pays back the rest
+        BigDecimal excess = goodsValue.subtract(applied);               // worth more than owed
+        // ...and either the other side pays that back in money now, or it stays owed to us as a loan (the default)
+        boolean excessInCash = Boolean.TRUE.equals(request.excessPaidInCash());
+        BigDecimal cashReceived = excessInCash ? excess : BigDecimal.ZERO;
+        BigDecimal excessAsLoan = excessInCash ? BigDecimal.ZERO : excess;
         BigDecimal cashPaid = request.cashPaid() != null ? request.cashPaid().setScale(2, RoundingMode.HALF_UP) : BigDecimal.ZERO;
         if (cashPaid.compareTo(remaining.subtract(applied)) > 0) {
             throw new BusinessRuleViolationException("Only " + remaining.subtract(applied).toPlainString()
@@ -398,6 +406,18 @@ public class DebtService {
 
         debt.setPaidAmount(debt.getPaidAmount().add(credited));
         refreshBalance(debt);
+
+        if (excessAsLoan.signum() > 0) {
+            // The goods were worth more than the credit and the difference was not paid back: the other side owes it to us.
+            String party = debt.getLenderName() == null || debt.getLenderName().isBlank() ? "Neighbouring shop" : debt.getLenderName().trim();
+            var customer = customerRepository.findFirstByNameIgnoreCaseAndActiveTrue(party).orElseGet(() -> {
+                var created = new com.company.erp.customer.Customer();
+                created.setName(party);
+                return customerRepository.save(created);
+            });
+            loanService.createFromDebtExcess(customer, branch, excessAsLoan, debt.getId(),
+                    "Goods given to settle a credit were worth " + excessAsLoan.toPlainString() + " more than was owed");
+        }
         return toDetail(debtRepository.save(debt));
     }
 
@@ -538,10 +558,17 @@ public class DebtService {
         debt.setNotes(blankToNull(r.notes()));
         // A credit from a purchase or a return keeps the branch it came from; one entered by hand (bank loan, other credit)
         // takes the branch chosen here.
-        if (r.branchId() != null && debt.getPurchaseOrder() == null && debt.getCustomerReturn() == null) {
-            branchAccessService.assertCanWriteToBranch(r.branchId());
-            debt.setBranch(branchRepository.findById(r.branchId())
-                    .orElseThrow(() -> ResourceNotFoundException.of("Branch", r.branchId())));
+        // Someone who works in a branch always enters it for their own branch; only the Super Admin may leave it
+        // without one (a business-wide loan) or choose another branch.
+        if (debt.getPurchaseOrder() == null && debt.getCustomerReturn() == null) {
+            var caller = branchAccessService.currentUser();
+            UUID target = r.branchId() != null ? r.branchId() : (caller.isSuperAdmin() ? null : caller.getBranchId());
+            if (target != null) {
+                branchAccessService.assertCanWriteToBranch(target);
+                UUID branchToSet = target;
+                debt.setBranch(branchRepository.findById(branchToSet)
+                        .orElseThrow(() -> ResourceNotFoundException.of("Branch", branchToSet)));
+            }
         }
     }
 
@@ -562,8 +589,35 @@ public class DebtService {
         }
     }
 
+    /**
+     * Which branches' credits the caller may see: null = all of them (the Super Admin on "All branches", which also
+     * takes in business-wide loans with no branch); otherwise the branch(es) in scope - for everyone but the Super Admin
+     * that is always their own branch, whatever scope was asked for.
+     */
+    private List<UUID> visibleBranchIds(BranchAccessService.BranchScope scope, UUID branchId) {
+        var user = branchAccessService.currentUser();
+        BranchAccessService.BranchScope effective = scope != null ? scope : BranchAccessService.BranchScope.ALL;
+        if (user.isSuperAdmin() && effective == BranchAccessService.BranchScope.ALL) {
+            return null;
+        }
+        return branchAccessService.resolveReadableBranchIds(effective, branchId);
+    }
+
+    /** A credit of another branch - or a business-wide one - does not exist as far as a branch user is concerned. */
+    private void assertCanSee(Debt debt) {
+        var user = branchAccessService.currentUser();
+        if (user.isSuperAdmin()) {
+            return;
+        }
+        if (debt.getBranch() == null || !debt.getBranch().getId().equals(user.getBranchId())) {
+            throw ResourceNotFoundException.of("Debt", debt.getId());
+        }
+    }
+
     private Debt find(UUID id) {
-        return debtRepository.findById(id).orElseThrow(() -> ResourceNotFoundException.of("Debt", id));
+        Debt debt = debtRepository.findById(id).orElseThrow(() -> ResourceNotFoundException.of("Debt", id));
+        assertCanSee(debt);
+        return debt;
     }
 
     private DebtResponse toDetail(Debt debt) {

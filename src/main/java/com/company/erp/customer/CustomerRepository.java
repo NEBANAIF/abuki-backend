@@ -15,6 +15,9 @@ public interface CustomerRepository extends JpaRepository<Customer, UUID>, JpaSp
 
     List<Customer> findByActiveTrue();
 
+    /** The customer with this name (any case), so a lender who already is a customer is not added twice. */
+    java.util.Optional<Customer> findFirstByNameIgnoreCaseAndActiveTrue(String name);
+
     java.util.Optional<Customer> findFirstByNameIgnoreCase(String name);
 
     /**

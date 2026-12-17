@@ -22,6 +22,7 @@ import java.util.UUID;
 public class BatchController {
 
     private final BatchQueryService batchQueryService;
+    private final BatchDateService batchDateService;
 
     @GetMapping
     @PreAuthorize("hasAuthority('BATCH_VIEW')")
@@ -33,6 +34,15 @@ public class BatchController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
             Pageable pageable) {
         return batchQueryService.search(scope, branchId, productId, from, to, pageable);
+    }
+
+    /** Changes the date a batch (and the stock in it) was entered. */
+    @org.springframework.web.bind.annotation.PatchMapping("/{id}/received-date")
+    @PreAuthorize("hasAuthority('BATCH_EDIT_DATE')")
+    @org.springframework.web.bind.annotation.ResponseStatus(org.springframework.http.HttpStatus.NO_CONTENT)
+    public void changeReceivedDate(@org.springframework.web.bind.annotation.PathVariable UUID id,
+                                   @jakarta.validation.Valid @org.springframework.web.bind.annotation.RequestBody com.company.erp.batch.dto.ChangeBatchDateRequest request) {
+        batchDateService.changeReceivedDate(id, request.date());
     }
 
     /** In-stock batches of one product at one branch, oldest first - for the POS batch picker. */

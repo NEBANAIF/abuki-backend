@@ -26,7 +26,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.UUID;
 
-/** The business's own credits and loans (money it owes). DEBT_VIEW to look, DEBT_MANAGE to add, edit and repay. */
+/**
+ * The business's own credits and loans (money it owes). DEBT_VIEW to look, DEBT_MANAGE to add, edit and repay.
+ * Each branch sees only its own credits; the Super Admin sees every branch's and the business-wide loans (a bank loan
+ * entered with no branch).
+ */
 @RestController
 @RequestMapping("/api/debts")
 @RequiredArgsConstructor
@@ -37,19 +41,23 @@ public class DebtController {
     @GetMapping
     @PreAuthorize("hasAuthority('DEBT_VIEW')")
     public PageResponse<DebtResponse> search(
+            @RequestParam(defaultValue = "ALL") com.company.erp.security.BranchAccessService.BranchScope scope,
+            @RequestParam(required = false) UUID branchId,
             @RequestParam(required = false) DebtType type,
             @RequestParam(required = false) DebtStatus status,
             @RequestParam(defaultValue = "false") boolean outstandingOnly,
             @RequestParam(defaultValue = "false") boolean overdueOnly,
             @RequestParam(required = false) String search,
             @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
-        return debtService.search(type, status, outstandingOnly, overdueOnly, search, pageable);
+        return debtService.search(scope, branchId, type, status, outstandingOnly, overdueOnly, search, pageable);
     }
 
     @GetMapping("/summary")
     @PreAuthorize("hasAuthority('DEBT_VIEW')")
-    public DebtSummaryResponse summary() {
-        return debtService.summary();
+    public DebtSummaryResponse summary(
+            @RequestParam(defaultValue = "ALL") com.company.erp.security.BranchAccessService.BranchScope scope,
+            @RequestParam(required = false) UUID branchId) {
+        return debtService.summary(scope, branchId);
     }
 
     @GetMapping("/{id}")

@@ -29,8 +29,19 @@ public record ExchangeSettlementRequest(
         @Size(max = 255) String reference,
         @Size(max = 400) String note,
         /** The registered bank, when the money in this step (paid, or received back) went through a bank. */
-        UUID bankId
+        UUID bankId,
+        /**
+         * Only matters when the goods are worth MORE than what is still owed. True: the other side paid the difference back
+         * in money right now (registered as money in). False or absent: it has not - the difference becomes a loan it owes us.
+         */
+        Boolean excessPaidInCash
 ) {
+    /** The older form without the choice: the difference is taken to have been paid back in money (as before). */
+    public ExchangeSettlementRequest(DebtSettlementType type, UUID branchId, LocalDate paymentDate, List<Line> lines,
+                                     BigDecimal cashPaid, PaymentMethod method, String reference, String note, UUID bankId) {
+        this(type, branchId, paymentDate, lines, cashPaid, method, reference, note, bankId, Boolean.TRUE);
+    }
+
     public record Line(
             UUID debtItemId,
             @NotNull UUID productId,

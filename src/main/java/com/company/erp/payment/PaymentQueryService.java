@@ -87,7 +87,9 @@ public class PaymentQueryService {
         }
         if (!loanIds.isEmpty()) {
             loanRepository.findAllById(loanIds)
-                    .forEach(loan -> numbers.put(loan.getId(), loan.getSale().getSaleNumber()));
+                    // a loan left by a settled credit has no sale: show what it came from instead
+                    .forEach(loan -> numbers.put(loan.getId(),
+                            loan.getSale() != null ? loan.getSale().getSaleNumber() : "Credit settlement"));
         }
         if (!supplierIds.isEmpty()) {
             // A supplier payment points at the credit it repaid (shown by the lender's name) or, when goods bought next

@@ -32,7 +32,7 @@ public class ProductImportController {
     private final ProductImportTemplateService productImportTemplateService;
 
     @GetMapping("/template")
-    @PreAuthorize("hasAuthority('PRODUCT_CREATE')")
+    @PreAuthorize("hasAuthority('PRODUCT_CREATE') and hasAuthority('DATA_IMPORT')")
     public ResponseEntity<byte[]> template() {
         byte[] bytes = productImportTemplateService.build();
         return ResponseEntity.ok()
@@ -42,7 +42,7 @@ public class ProductImportController {
     }
 
     @PostMapping
-    @PreAuthorize("hasAuthority('PRODUCT_CREATE') and hasAuthority('STOCK_ADJUST')")
+    @PreAuthorize("hasAuthority('PRODUCT_CREATE') and hasAuthority('STOCK_ADJUST') and hasAuthority('DATA_IMPORT')")
     public ProductImportSummary importFile(@RequestParam("file") MultipartFile file) {
         return productImportService.importFile(file);
     }

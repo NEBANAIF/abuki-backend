@@ -236,6 +236,10 @@ public class LoanSettlementService {
         if (loan.getStatus() == LoanStatus.PAID) {
             throw new BusinessRuleViolationException("This loan is already fully settled");
         }
+        if (loan.getSale() == null) {
+            throw new BusinessRuleViolationException(
+                    "This loan came from settling a credit, not from a sale - collect it with a payment");
+        }
         return loan;
     }
 

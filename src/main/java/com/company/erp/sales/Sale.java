@@ -74,6 +74,15 @@ public class Sale extends BaseEntity {
     @Column(name = "remark", length = 500)
     private String remark;
 
+    /** When the sale was really entered. createdAt is the day it is DATED on - they differ for a past-dated sale. */
+    @Column(name = "recorded_at")
+    private java.time.Instant recordedAt;
+
+    /** Only for a sale entered with a past date: PENDING until an admin approves it. Null for ordinary sales. */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "date_approval", length = 10)
+    private DateApproval dateApproval;
+
     /** Only ever set by SaleVoidService, alongside status -> CANCELLED. */
     @Column(name = "void_reason", length = 500)
     private String voidReason;

@@ -29,7 +29,7 @@ public class SalesImportController {
     private final SalesImportTemplateService salesImportTemplateService;
 
     @GetMapping("/template")
-    @PreAuthorize("hasAuthority('POS_ACCESS')")
+    @PreAuthorize("hasAuthority('POS_ACCESS') and hasAuthority('DATA_IMPORT')")
     public ResponseEntity<byte[]> template() {
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"sales-import-template.xlsx\"")
@@ -38,7 +38,7 @@ public class SalesImportController {
     }
 
     @PostMapping
-    @PreAuthorize("hasAuthority('POS_ACCESS')")
+    @PreAuthorize("hasAuthority('POS_ACCESS') and hasAuthority('DATA_IMPORT')")
     public SalesImportSummary importFile(@RequestParam("file") MultipartFile file,
                                          @RequestParam(value = "branchId", required = false) UUID branchId,
                                          @RequestParam(value = "bankId", required = false) UUID bankId) {

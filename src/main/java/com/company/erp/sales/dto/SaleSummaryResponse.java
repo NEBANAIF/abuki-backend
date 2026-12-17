@@ -18,13 +18,15 @@ public record SaleSummaryResponse(
         String paymentStatus,
         String status,
         Instant createdAt,
-        String remark
+        String remark,
+        String dateApproval
 ) {
     public static SaleSummaryResponse from(Sale sale) {
         return new SaleSummaryResponse(
                 sale.getId(), sale.getSaleNumber(), sale.getBranch().getName(),
                 sale.getCustomer() != null ? sale.getCustomer().getName() : null,
                 sale.getTotalAmount(), sale.getPaidAmount(), sale.getRemainingAmount(),
-                sale.getPaymentStatus().name(), sale.getStatus().name(), sale.getCreatedAt(), sale.getRemark());
+                sale.getPaymentStatus().name(), sale.getStatus().name(), sale.getCreatedAt(), sale.getRemark(),
+                sale.getDateApproval() != null ? sale.getDateApproval().name() : null);
     }
 }

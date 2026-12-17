@@ -56,6 +56,8 @@ class DebtServiceTest {
     @Mock private com.company.erp.payment.PaymentRepository moneyPaymentRepository;
     @Mock private com.company.erp.bank.BankResolver bankResolver;
     @Mock private com.company.erp.finance.FinancialTransactionService financialTransactionService;
+    @Mock private com.company.erp.loan.LoanService loanService;
+    @Mock private com.company.erp.customer.CustomerRepository customerRepository;
 
     private DebtService service;
     private User user;
@@ -69,7 +71,7 @@ class DebtServiceTest {
     void setUp() {
         service = new DebtService(debtRepository, paymentRepository, branchAccessService, userRepository,
                 productRepository, branchRepository, productBatchRepository, stockMutationService, paymentItemRepository,
-                moneyPaymentRepository, bankResolver, financialTransactionService);
+                moneyPaymentRepository, bankResolver, financialTransactionService, loanService, customerRepository);
         user = new User();
         user.setName("Cashier");
         user.setRole(Role.SUPER_ADMIN);
@@ -315,5 +317,46 @@ class DebtServiceTest {
         assertThatThrownBy(() -> service.settleByExchange(debt.getId(), request(DebtSettlementType.EXCHANGE_DIFFERENT, null,
                 new ExchangeSettlementRequest.Line(null, lens.getId(), 1, new BigDecimal("10")))))
                 .isInstanceOf(BusinessRuleViolationException.class).hasMessageContaining("already fully paid");
+    }
+
+    @Test
+    void goodsWorthMoreThanIsOwedLeaveTheDifferenceAsALoanTheOtherSideOwesWhenItIsNotPaidBack() {
+        stockCosts(lens, 10, "100");
+        when(customerRepository.findFirstByNameIgnoreCaseAndActiveTrue(any())).thenReturn(java.util.Optional.empty());
+        when(customerRepository.save(any())).thenAnswer(inv -> inv.getArgument(0));
+        var line = new ExchangeSettlementRequest.Line(null, lens.getId(), 10, new BigDecimal("130"));
+
+        // 1300 of goods against 1000 owed, and the 300 difference was NOT paid back (flag false)
+        DebtResponse r = service.settleByExchange(debt.getId(), new ExchangeSettlementRequest(
+                DebtSettlementType.EXCHANGE_DIFFERENT, branch.getId(), null, List.of(line), null, null, null, null, null, false));
+
+        assertThat(r.remainingAmount()).isEqualByComparingTo("0");
+        verify(loanService).createFromDebtExcess(any(), eq(branch), eq(new BigDecimal("300.00")), eq(debt.getId()), any());
+        verify(moneyPaymentRepository, never()).save(any());   // no cash came in, so none is registered
+    }
+
+    @Test
+    void aBranchUserOnlySeesTheirOwnBranchsCreditNotAnotherBranchsNorABusinessWideOne() {
+        Branch mine = new Branch();
+        mine.setId(UUID.randomUUID());
+        Branch other = new Branch();
+        other.setId(UUID.randomUUID());
+        User storeUser = new User();
+        storeUser.setId(UUID.randomUUID());
+        storeUser.setName("Store manager");
+        storeUser.setRole(Role.STORE_MANAGER);
+        storeUser.setBranch(mine);
+        when(branchAccessService.currentUser()).thenReturn(new UserPrincipal(storeUser));
+
+        debt.setBranch(other);
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> service.get(debt.getId()))
+                .isInstanceOf(com.company.erp.common.exception.ResourceNotFoundException.class);
+
+        debt.setBranch(null);   // a bank loan entered for the whole business: only the Super Admin sees it
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> service.get(debt.getId()))
+                .isInstanceOf(com.company.erp.common.exception.ResourceNotFoundException.class);
+
+        debt.setBranch(mine);
+        assertThat(service.get(debt.getId()).id()).isEqualTo(debt.getId());
     }
 }
